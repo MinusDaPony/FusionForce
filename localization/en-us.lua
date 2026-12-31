@@ -45,6 +45,18 @@ return {
 					"{X:money,C:white}Fusions{} to make them {C:dark_edition}Negative",
 				},
 			},
+			["b_fuseforce_poxydeck"] = {
+				["name"] = "Poxy Deck",
+				["text"] = {
+					"Gain a {C:spectral,T:c_fuseforce_shadow}#1#{} when you skip",
+					"a {C:attention}blind{}, or beat a {C:attention}boss blind{}",
+				},
+				["unlock"] = {
+					"Win a run with",
+					"{C:attention}#1#{} on at least",
+					"{V:1}#2#{} difficulty",
+				}
+			},
 		},
 		["Sleeve"] = {
 			["sleeve_fuseforce_minussleeve"] = {
@@ -66,707 +78,18 @@ return {
 					"{X:money,C:white}Fusions{} to make them {C:dark_edition}Negative",
 				},
 			},
-		},
-		["Partner"] = {
-			["pnr_fuseforce_hexxed"] = {
-				["name"] = "Hexxed",
+			["sleeve_fuseforce_poxysleeve"] = {
+				["name"] = "Poxy Sleeve",
 				["text"] = {
-					"{C:green}#1# in #2#{} chance to",
-					"create a {C:spectral}Spectral{} card",
-					"if played hand contains",
-					"a {C:attention}Six{} or a {C:attention}Straight",
-					"{C:inactive}(Must have room)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Clairvoyant{} on",
-					"{C:attention}Gold Stake{} difficulty",
+					"Gain a {C:spectral,T:c_fuseforce_shadow}#1#{} when you skip",
+					"a {C:attention}blind{}, or beat a {C:attention}boss blind{}",
 				},
 			},
-			["pnr_fuseforce_hexxed_1"] = {
-				["name"] = "Hexxed",
+			["sleeve_fuseforce_poxysleeve_alt"] = {
+				["name"] = "Poxy Sleeve",
 				["text"] = {
-					"{C:green}#1# in #2#{} chance to duplicate",
-					"or else create a {C:spectral}Spectral",
-					"card if played hand",
-					"contains a {C:attention}Six{} or a {C:attention}Straight",
-					"{C:inactive}(Must have room)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Clairvoyant{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_offer"] = {
-				["name"] = "Offer",
-				["text"] = {
-					"Can go up to",
-					"{C:red}-$#1#{} in debt",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Rewards Card{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_offer_1"] = {
-				["name"] = "Offer",
-				["text"] = {
-					"When {C:attention}Blind{} is selected,",
-					"your {C:red}debt{} is halved",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Rewards Card{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_divine"] = {
-				["name"] = "Divine",
-				["text"] = {
-					"Refunds {C:money}$#1#{} when a",
-					"{C:planet}Planet{} or {C:tarot}Tarot{} card",
-					"or booster is purchased",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Soothsayer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_divine_1"] = {
-				["name"] = "Divine",
-				["text"] = {
-					"Shop stocks an additional",
-					"{C:planet}Celestial Pack{} and",
-					"an {C:tarot}Arcana Pack",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Soothsayer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_shh"] = {
-				["name"] = "Shh!",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"give {C:chips}+#2#{} Chips and",
-					"{C:mult}+#3#{} Mult for +1 round",
-					"Currently lasts {C:attention}#4#{} rounds",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Sweet Theatre Combo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_shh_1"] = {
-				["name"] = "Shh!",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"make {C:attention}Sweet Theatre Combo",
-					"last for one extra round",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Sweet Theatre Combo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_build"] = {
-				["name"] = "Build",
-				["text"] = {
-					"Create a {C:tarot}Tower{} card",
-					"when blind selected",
-					"{C:inactive}(Must have room)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Geode Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_build_1"] = {
-				["name"] = "Build",
-				["text"] = {
-					"{C:attention}2{} random basic {C:attention}playing cards",
-					"in your deck become {C:blue}Stone",
-					"when the blind is selected",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Geode Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_neigh"] = {
-				["name"] = "Neigh",
-				["text"] = {
-					"Gives {C:chips}+#1#{} Chips",
-					"and {C:mult}+#2#{} Mult for",
-					"every {C:money}$#4#{} you have",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Horse{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_neigh_1"] = {
-				["name"] = "Neigh",
-				["text"] = {
-					"Gives {C:blue}+#3#{} Hands for",
-					"every {C:money}$#4#{} you have",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Horse{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_cull"] = {
-				["name"] = "Cull",
-				["text"] = {
-					"Click to make {C:attention}inactive",
-					"or {C:attention}active{} at {C:dark_edition}lvl.1+",
-					"If you have no open {C:attention}joker",
-					"slots when {C:attention}Blind{} is selected,",
-					"{C:red}destroys{} the rightmost",
-					"{C:attention}joker{} to gain {C:white,X:mult}X#1#{} Mult",
-					"{C:inactive}(Currently {C:white,X:mult}X#2#{C:inactive} Mult)",
-					"{C:inactive}#4#",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Serial Killer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_cull_1"] = {
-				["name"] = "Cull",
-				["text"] = {
-					"{C:dark_edition}+#3#{} Joker Slot",
-					"Click to make {C:attention}inactive",
-					"or {C:attention}active{} at {C:dark_edition}lvl.1+",
-					"If you have no open {C:attention}joker",
-					"slots when {C:attention}Blind{} is selected,",
-					"{C:red}destroys{} the rightmost",
-					"{C:attention}joker{} to gain {C:white,X:mult}X#1#{} Mult",
-					"{C:inactive}(Currently {C:white,X:mult}X#2#{C:inactive} Mult)",
-					"{C:inactive}#4#",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Serial Killer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_prizes"] = {
-				["name"] = "Prizes",
-				["text"] = {
-					"Every #1# {C:green}Rerolls",
-					"spawns a {C:attention}Showman",
-					"or {C:attention}Invisible Joker",
-					"in the shop",
-					"{C:inactive}(Currently #2# out of #1#)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Shadowman{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_prizes_1"] = {
-				["name"] = "Prizes",
-				["text"] = {
-					"Get free {C:green}Rerolls",
-					"per shop equal to",
-					"owned {C:dark_edition}Negative{} Jokers",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Shadowman{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_squeeze"] = {
-				["name"] = "Squeeze",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"draw {C:attention}#2#{} cards to hand",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Four Inch Gap{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_hydra"] = {
-				["name"] = "Hydra",
-				["text"] = {
-					"Create a {C:attention}Buffoon Tag{}",
-					"after {C:attention}#1#{C:inactive} [#2#]{} Jokers sold",
-					"Gain {C:dark_edition}+1{} Joker Slot",
-					"when you sell {C:attention}Brainstorm",
-					"or {C:blue}Blueprint{} instead",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Two Heads{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_hydra_1"] = {
-				["name"] = "Hydra",
-				["text"] = {
-					"Create a {C:attention}Buffoon Tag{}",
-					"after {C:attention}#1#{C:inactive} [#2#]{} Jokers sold",
-					"Gain {C:dark_edition}+1{} Joker Slot",
-					"when you sell {C:attention}Brainstorm",
-					"or {C:blue}Blueprint{} instead",
-					"Gain {C:dark_edition}+2{} Joker Slots",
-					"when you sell {C:attention}Two {C:blue}Heads",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Two Heads{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_hydra_2"] = {
-				["name"] = "Hydra",
-				["text"] = {
-					"Create a {C:attention}Buffoon Tag{}",
-					"after {C:attention}#1#{C:inactive} [#2#]{} Jokers sold",
-					"Gain {C:dark_edition}+1{} Joker Slot",
-					"when you sell {C:attention}Brainstorm",
-					"or {C:blue}Blueprint{} instead",
-					"Gain {C:dark_edition}+2{} Joker Slots",
-					"when you sell {C:attention}Two {C:blue}Heads",
-					"Gain {C:dark_edition}+3{} Joker Slots",
-					"when you sell {C:money}Gold Two Heads",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Two Heads{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_suitable"] = {
-				["name"] = "Suitable",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"cycle your suit",
-					"altering {C:tarot}Tarot{} card",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Black Hearted{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_magnetize"] = {
-				["name"] = "Magnetize",
-				["text"] = {
-					"Create a {C:tarot}Devil{} or {C:tarot}Chariot",
-					"card when blind selected",
-					"{C:inactive}(Must have room)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Alloy Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_magnetize_1"] = {
-				["name"] = "Magnetize",
-				["text"] = {
-					"{C:attention}2{} random {C:attention}playing cards{} in your deck",
-					"get enhanced when the blind is selected",
-					"One becomes {C:money}Gold{} and one becomes {C:inactive}Steel",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Alloy Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_magnetize_2"] = {
-				["name"] = "{C:money}Magnetize",
-				["text"] = {
-					"{C:attention}4{} random {C:attention}playing cards{} in your deck",
-					"get enhanced when blind is selected",
-					"Two become {C:money}Gold{} and two become {C:inactive}Steel",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Electrum Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_touch"] = {
-				["name"] = "Touch",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to change",
-					"the {C:attention}enhancement{} of the",
-					"selected Playing Card",
-					"{s:1.2}into {s:1.2,C:money}Gold",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Midas Hand{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_touch_1"] = {
-				["name"] = "Touch",
-				["text"] = {
-					"Click to change the",
-					"{C:attention}enhancement{} of the",
-					"selected Playing Card",
-					"{s:1.2}into {s:1.2,C:money}Gold",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Midas Hand{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_shrink"] = {
-				["name"] = "Shrink",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"decrease rank of",
-					"{C:attention}1{} selected card",
-					"by {C:attention}1{} down to a",
-					"minimum of {C:blue}2",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Amalgamult{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_teamwork"] = {
-				["name"] = "Teamwork",
-				["text"] = {
-					"Gives {C:chips}+#1#{} Chips and",
-					"{C:mult}+#2#{} Mult for",
-					"each {X:money,C:white}Fusion{} Joker",
-					"that you own",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Amalgamult{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_teamwork_1"] = {
-				["name"] = "Teamwork",
-				["text"] = {
-					"Gives {C:chips}+#1#{} Chips and",
-					"{C:mult}+#2#{} Mult for",
-					"each {X:money,C:white}Fusion{} Joker",
-					"that you own",
-					"{s:0.2} ",
-					"{C:attention}Amalgamult{} triggers",
-					"all four effects",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Amalgamult{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_nice"] = {
-				["name"] = "Nice",
-				["text"] = {
-					"{C:green}#3# in #1#{} chance to create",
-					"a {C:tarot}Tarot{} or {C:spectral}Spectral{} card",
-					"{C:inactive}(Must have room)",
-					"{C:green}#3# in #2#{} chance to create a",
-					"{C:tarot}Charm{} or {C:spectral}Ethereal{} tag",
-					"at the end of the {C:attention}shop",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Chancer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_nice_1"] = {
-				["name"] = "Nice",
-				["text"] = {
-					"{C:attention}#1#{} and {C:attention}#2#{} card always score",
-					"{C:green}#3# in #1#{} chance to create",
-					"a {C:tarot}Tarot{} or {C:spectral}Spectral{} card",
-					"{C:inactive}(Must have room)",
-					"{C:green}#3# in #2#{} chance to create a",
-					"{C:tarot}Charm{} or {C:spectral}Ethereal{} tag",
-					"at the end of the {C:attention}shop",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Chancer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_nice_2"] = {
-				["name"] = "Nice",
-				["text"] = {
-					"{C:attention}#1#{}s & {C:attention}#2#{}s give {C:red}#3#{} Mult from chance",
-					"{C:green}#3# in #1#{} chance to create",
-					"a {C:tarot}Tarot{} or {C:spectral}Spectral{} card",
-					"{C:inactive}(Must have room)",
-					"{C:green}#3# in #2#{} chance to create a",
-					"{C:tarot}Charm{} or {C:spectral}Ethereal{} tag",
-					"at the end of the {C:attention}shop",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Chancer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_lucky_break"] = {
-				["name"] = "Lucky Break",
-				["text"] = {
-					"{C:green}#1# in #2#{} chance for",
-					"{C:attention}7{}s to become {C:attention}Lucky",
-					"and {C:attention}Kings{} to become",
-					"{C:attention}Glass{} when scored",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Unlucky Cat{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_lucky_break_1"] = {
-				["name"] = "Lucky Break",
-				["text"] = {
-					"{C:green}#1# in #2#{} chance for",
-					"{C:attention}7{}s to become {C:attention}Lucky",
-					"and generate 1 {C:attention}Magician",
-					"{s:0.2} ",
-					"and {C:attention}Kings{} to become",
-					"{C:attention}Glass{} and generate 1",
-					"{C:attention}Justice{} when scored",
-					"{C:inactive}(Must have room)",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Unlucky Cat{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_front"] = {
-				["name"] = "Front",
-				["text"] = {
-					"{C:attention}First{} played card is",
-					"considered a {C:attention}Face{} card",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Sticker Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_front_1"] = {
-				["name"] = "Front",
-				["text"] = {
-					"{C:attention}Kings{}, {C:attention}Queens{}, and {C:attention}Jacks{}",
-					"give {X:mult,C:white}X#1#{} Mult when scored",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Sticker Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_fistbump"] = {
-				["name"] = "Fistbump",
-				["text"] = {
-					"Gives {C:attention}+#1#{} Hand if",
-					"{C:attention}First Hand{} has only",
-					"{C:blue}Odd{}/{C:red}Even{} scoring cards",
-					"Swaps each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dynamic Duo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_fistbump_1"] = {
-				["name"] = "Fistbump",
-				["text"] = {
-					"Gives {C:attention}+#1#{} Hand if",
-					"{C:attention}First Hand{} has only",
-					"{C:red}Even{} scoring cards",
-					"Swaps each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dynamic Duo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_fistbump_2"] = {
-				["name"] = "Fistbump",
-				["text"] = {
-					"Gives {C:attention}+#1#{} Hand if",
-					"{C:attention}First Hand{} has only",
-					"{C:blue}Odd{} scoring cards",
-					"Swaps each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dynamic Duo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_fistbump_3"] = {
-				["name"] = "Fistbump",
-				["text"] = {
-					"Gives {C:attention}+#1#{} Hand if",
-					"{C:attention}First Hand{} has only",
-					"{C:blue}Number{} scoring cards",
-					"Swaps each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dynamic Duo{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_indecision"] = {
-				["name"] = "Indecision",
-				["text"] = {
-					"{C:blue}+#1#{} Hand Size",
-					"{C:attention}Flips{} after each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Flip-Flop{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_indecision_1"] = {
-				["name"] = "Indecision",
-				["text"] = {
-					"{C:red}+#1#{} Discards",
-					"{C:attention}Flips{} after each blind",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Flip-Flop{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_forget"] = {
-				["name"] = "Forget",
-				["text"] = {
-					"Click with a selected joker to",
-					"remove and store {C:dark_edition}Negative{},",
-					"or apply stored {C:dark_edition}Negative{} to it",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dementia Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_forget_1"] = {
-				["name"] = "Forget",
-				["text"] = {
-					"Click with a selected joker to",
-					"remove and store {C:dark_edition}Negative{},",
-					"or apply stored {C:dark_edition}Negative{} to it",
-					"{s:0.2} ",
-					"{C:dark_edition}Negative{} Jokers sold earn an extra",
-					"{C:money}$#1#{} and increase hand size by {C:attention}#2#",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Dementia Joker{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_onward"] = {
-				["name"] = "Onward",
-				["text"] = {
-					"{C:chips}+#2#{} Chips per hand played",
-					"{C:chips}-#2#{} Chips per discard",
-					"{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
-					"Chips are multiplied",
-					"by remaining {C:red}discards{}",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Flag Bearer{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_emote"] = {
-				["name"] = "Emote",
-				["text"] = {
-					"Scored {C:attention}10{}s",
-					"turn into {C:attention}Jacks",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Uncanny Face{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_emote_1"] = {
-				["name"] = "Emote",
-				["text"] = {
-					"Scored {C:attention}Aces{} and {C:attention}10{}s",
-					"turn into {C:attention}Jacks",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Uncanny Face{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_mini_minus"] = {
-				["name"] = "Mini Minus",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"create a {C:spectral}Shadow",
-				},
-				["unlock"] = {
-					"Win a run with",
-					"{C:attention}Minus{} on",
-					"{C:attention}Gold Stake{} difficulty",
-				},
-			},
-			["pnr_fuseforce_birthday"] = {
-				["name"] = "Birthday",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"add a free {C:attention}Joker",
-					"to the shop",
-				},
-				["unlock"] = {
-					"Reach ante {C:attention}28",
-					"in real life",
-				},
-			},
-			["pnr_fuseforce_birthday_1"] = {
-				["name"] = "Birthday",
-				["text"] = {
-					"Click to pay {C:money}$#1#{} to",
-					"Gain {C:dark_edition}+1{} Joker Slot",
-				},
-				["unlock"] = {
-					"Reach ante {C:attention}28",
-					"in real life",
+					"{C:spectral,T:c_fuseforce_shadow}#1#s{} you gain from the",
+					"{C:attention}Poxy Deck{} become {C:dark_edition}Negative{}",
 				},
 			},
 		},
@@ -1034,19 +357,18 @@ return {
 				["text"] = {
 					"{C:chips}+#2#{} Chips for every {C:money}$1{} you have",
 					"Doubles these chips during {C:attention}Boss Blind",
-					"Gains {C:chips}+2{} more when {C:attention}Boss Blind{} defeated",
+					"Gains {C:chips}+#3#{} more when {C:attention}Boss Blind{} defeated",
 					"{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
-					"{C:inactive}(#3# + #4#)"
+					"{C:inactive}(#4# + #5#)"
 				},
 			},
 			["j_fuseforce_time_keeper"] = {
 				["name"] = "Time Keeper",
 				["text"] = {
-					"Gives {C:chips}+#1#{} Chips for each",
-					"card left in {C:attention}deck",
+					"Gives {C:chips}+#1#{} Chips for",
+					"each card left in {C:attention}deck",
 					"Earn {C:money}$#3#{} per unused {C:attention}discard",
-					"{s:0.2} ",
-					"Gain {C:red}+1 discard{} if {C:attention}#5#{} rounds",
+					"Gain {C:red}+1{} discard if {C:attention}3 {C:inactive}[#5#]{} rounds",
 					"end with no discards used",
 					"{C:inactive}(Currently {C:chips}+#2#{C:inactive} Chips)",
 					"{C:inactive}(Currently {C:red}+#4#{C:inactive} Discards)",
@@ -1118,7 +440,7 @@ return {
 				["name"] = "Dye Pack",
 				["text"] = {
 					"Gain {C:blue}+#1#{} Hands when",
-					"{C:attention}Blind{} is selected,",
+					"{C:attention}Blind{} is selected",
 					"First {C:attention}discard{} each",
 					"round earns {C:money}$#2#",
 					"Discards {C:red}destroy{} cards",
@@ -1151,23 +473,29 @@ return {
 			["j_fuseforce_cut_and_pasted"] = {
 				["name"] = "Cut and Pasted Joker",
 				["text"] = {
-					"{C:attention}First{} played card gives {C:mult}#1#{} Mult and is",
-					"retriggered for each card not selected",
-					"Gains {C:mult}#2#{} Mult per {C:attention}Joker{} sold",
+					"{C:attention}First{} played card gets retriggered",
+					"for each card {C:attention}not selected{} in played hand",
+					"Always retriggers at least once",
 					"Gives {X:red,C:white}X1{} Mult per empty {C:attention}Joker{} slot",
+					"Starts with {X:red,C:white}X1{} Mult more",
 					"{s:0.9,C:inactive}(This Joker counts as an empty slot)",
-					"{C:inactive}(Currently {X:red,C:white}X#3#{C:inactive} Mult)",
-					"{C:inactive}(#4# + #5#)"
+					"{C:inactive}(Currently {X:red,C:white}X#2#{C:inactive} Mult)",
+					"{C:inactive}(#3# + #4#)"
 				},
 			},
 			["j_fuseforce_alloy"] = {
 				["name"] = "Alloy Joker",
 				["text"] = {
-					"Each {C:attention}Gold{} card gives",
-					"{X:mult,C:white}X#1#{} Mult while in hand",
+					"Each {C:attention}Gold{} card held",
+					"in hand gives {X:mult,C:white}X#1#{} Mult",
 					"{C:money}$#2#{} per {C:attention}Steel{} card held",
 					"in hand at end of round",
-					"{s:0.8,C:inactive}(#3# + #4#)"
+					"Played {C:attention}Gold{} or {C:attention}Steel{} cards",
+					"will earn {C:money}$#4#{} when scored",
+					"Gives {X:mult,C:white}X#3#{} Mult for each {C:attention}Gold",
+					"and {C:attention}Steel{} card in your full deck",
+					"{C:inactive}(Currently {X:mult,C:white}X#5#{C:inactive} Mult)",
+					"{C:inactive}(#6# + #7#)"
 				},
 			},
 			["j_fuseforce_midas_hand"] = {
@@ -1177,17 +505,17 @@ return {
 					"{C:attention}Gold{} cards when scored",
 					"Each {C:attention}King{} held in hand",
 					"gives {X:mult,C:white}X#1#{} Mult",
-					"Gain {C:red}#2#{} hand size for every",
+					"Gain {C:attention}#2#{} hand size for every",
 					"3 {C:attention}Gold Kings{} in your deck",
-					"{C:inactive}(Currently {C:red}#3#{C:inactive} Hand Size)",
+					"{C:inactive}(Currently {C:attention}+#3#{C:inactive} Hand Size)",
 					"{C:inactive}(#4# + #5#)"
 				},
 			},
 			["j_fuseforce_stew_and_dumplings"] = {
 				["name"] = "Perpetual Stew",
 				["text"] = {
-					"{X:mult,C:white}X#1#{} Mult,",
-					"gains {X:mult,C:white}X#2#{} Mult",
+					"{X:mult,C:white}X#1#{} Mult",
+					"Gains {X:mult,C:white}X#2#{} Mult",
 					"per {C:attention}card{} discarded",
 					"{s:0.9,C:inactive}(#3# + #4#)"
 				},
@@ -1208,11 +536,11 @@ return {
 				["name"] = "Kintsugi",
 				["text"] = {
 					"Gives {X:mult,C:white}X#2#{} Mult",
-					"per {C:attention}Wild Card in",
+					"per {C:attention}Wild{} card in",
 					"your {C:attention}full deck{} and",
 					"gives {X:mult,C:white}X#1#{} Mult per",
-					"Suit in {C:attention}Played Hand",
-					"{C:inactive}(Currently {X:mult,C:white} X#3# {C:inactive} Mult)",
+					"{C:attention}Suit{} in {C:attention}Played Hand",
+					"{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)",
 					"{s:0.8,C:inactive}(#4# + #5#)"
 				},
 			},
@@ -1257,15 +585,12 @@ return {
 			["j_fuseforce_bargaining_chips"] = {
 				["name"] = "Bargaining Chips",
 				["text"] = {
-					"For every {C:attention}#1#{} blinds",
+					"For every {C:attention}#1# {C:inactive}[#2#]{} blinds",
 					"beaten by at least",
 					"{C:attention}25%{} over the target,",
 					"gain {C:dark_edition}+1 Joker Slot",
-					"{C:inactive}({C:attention}#2# {C:inactive}out of #1# blinds beaten",
-					"{C:inactive}and {C:dark_edition}#3# {C:inactive}gained joker slots)",
-					"{s:0.9,C:inactive}(The {s:0.9,C:attention}#4# {s:0.9,C:inactive}stake sticker on this",
-					"{s:0.9,C:inactive}decreases blinds needed by {s:0.9,C:attention}#5#{s:0.9,C:inactive})",
-					"{C:inactive}(#6# + #7#)"
+					"{s:0.9,C:inactive}(Currently {s:0.9,C:dark_edition}+#3# {s:0.9,C:inactive}joker slots)",
+					"{s:0.8,C:inactive}(#4# + #5#)"
 				},
 			},
 			["j_fuseforce_giant_beanstalk"] = {
@@ -1274,8 +599,8 @@ return {
 					"Gains {C:blue}+1{} Hand Size",
 					"and {X:mult,C:white}X#2#{} Mult for each",
 					"{C:attention}Jack{} discarded this round",
-					"Discarding a {C:attention}Jack{}",
-					"gives {C:attention}+1 discard",
+					"Discarding any {C:attention}Jacks{}",
+					"gives {C:red}+1{} discard",
 					"{C:inactive}(Currently {C:blue}+#3#{C:inactive} Hand Size and {X:mult,C:white}X#1#{C:inactive} Mult)",
 					"{C:inactive}(#4# + #5#)"
 				},
@@ -1284,7 +609,7 @@ return {
 				["name"] = "Smurf Joker",
 				["text"] = {
 					"Gains {C:chips}+#2#{} Chips when",
-					"each played {C:attention}2{} is scored,",
+					"each played {C:attention}2{} is scored",
 					"Gives {X:chips,C:white}X#3#{} Chips for",
 					"each {C:attention}2{} in your {C:attention}full deck",
 					"{s:0.8,C:inactive}(Currently {s:0.8,C:chips}+#1#{s:0.8,C:inactive} and {s:0.8,X:chips,C:white}X#4#{s:0.8,C:inactive} Chips)",
@@ -1294,9 +619,9 @@ return {
 			["j_fuseforce_fused"] = {
 				["name"] = "Amalgamult",
 				["text"] = {
-					"Gives {C:blue}+8{} Chips or {C:red}+6",
-					"Mult or {C:money}$4{} or {X:mult,C:white}X2{} Mult",
-					"{C:inactive}(#1# + #2#)"
+					"Gives {C:blue}+#4#{} Chips or {C:red}+#3#",
+					"Mult or {C:money}$#2#{} or {X:mult,C:white}X#1#{} Mult",
+					"{C:inactive}(#5# + #6#)"
 				},
 			},
 			["j_fuseforce_card_collection"] = {
@@ -1304,7 +629,7 @@ return {
 				["text"] = {
 					"When {C:attention}Blind{} is selected,",
 					"create #1# {C:green}Uncommon {C:attention}Jokers",
-					"Or create #2# {C:red}Rare {C:attention}Joker",
+					"or create #2# {C:red}Rare {C:attention}Joker",
 					"instead against a {C:attention}Boss Blind",
 					"{C:inactive}(Must have room)",
 					"{C:inactive}(#3# + #4#)"
@@ -1585,10 +910,10 @@ return {
 			["j_fuseforce_aristocrats"] = {
 				["name"] = "The Aristocrats",
 				["text"] = {
-					"Gives {X:mult,C:white}X#2#{} Mult equal to",
+					"Before scoring, gives {C:mult}+#1#{} Mult for",
+					"each {C:attention}Face{} card in your {C:attention}full deck",
+					"Gives {X:mult,C:white}X#2#{} Mult for each",
 					"{C:attention}Face{} card held in hand",
-					"Each {C:attention}Face{} card held",
-					"in hand gives {C:mult}+#1#{} Mult",
 					"{C:attention}Queens{} can {C:attention}Jack{} a",
 					"{C:attention}Kings{s:0.5} censored{} held in hand",
 					"{C:inactive}(#3# + #4#)"
@@ -1608,7 +933,7 @@ return {
 				["name"] = "Golden Bantam",
 				["text"] = {
 					"{s:1.3,C:mult}+#1#{s:1.3} Mult",
-					"{C:green}#3#0 in Mult{C:inactive}(#1#){} chance of",
+					"{C:green}#3#0 in Mult {C:inactive}[#1#]{} chance of",
 					"{C:mult}-#2#{} Mult at end of round",
 					"{C:inactive}(#4# + #5#)"
 				},
@@ -1705,6 +1030,63 @@ return {
 					"{C:attention}cards played{} is equal to non-{C:dark_edition}Negative{} {C:attention}Jokers{} owned",
 					"{C:inactive}(Currently {C:mult}+#3#{C:inactive}, or {X:mult,C:white}X#4#{C:inactive} Mult when {C:attention}#5#{C:inactive} cards played)",
 					"{C:inactive}(#6# + #7#)"
+				},
+			},
+			["j_fuseforce_hologram_idol"] = {
+				["name"] = "VJoker",
+				["text"] = {
+					"Gains {X:mult,C:white}X#2#{} Mult every time a",
+					"{s:0.9,C:attention}playing card{s:0.9} is added to your deck",
+					"Each played {C:attention}#3#{} of {V:1}#4#{}",
+					"gives {X:mult,C:white}X#1#{} Mult when scored",
+					"Card changes every round",
+					"{C:inactive}(#5# + #6#)"
+				},
+			},
+			["j_fuseforce_school_club"] = {
+				["name"] = "After-School Club",
+				["text"] = {
+					"{X:red,C:white}X#1#{} Mult if all cards held in hand",
+					"are {C:clubs}#6#{}, or {X:red,C:white}X#2#{} if {C:clubs}#6#{} and {C:spades}#5#{}",
+					"{X:red,C:white}X#3#{} Mult if played hand has a scoring",
+					"{C:clubs}Club{} card and a scoring {C:spades}Spade{} card,",
+					"or {X:red,C:white}X#4#{} if {C:clubs}Club{} and of any other {C:attention}suit",
+					"{C:inactive}(#7# + #8#)"
+				},
+			},
+			["j_fuseforce_devils_contract"] = {
+				["name"] = "Devil's Contract",
+				["text"] = {
+					"When round begins, add a random",
+					"{C:attention}Gold{} playing card to your hand",
+					"Gains {X:red,C:white}X#2#{} Mult per non-sealed",
+					"scoring {C:attention}Enhanced card{} played,",
+					"removes card {C:attention}Enhancement{},",
+					"and then adds a random {C:attention}seal",
+					"{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+					"{C:inactive}(#3# + #4#)"
+				},
+			},
+			["j_fuseforce_asl"] = {
+				["name"] = "Sign Language",
+				["text"] = {
+					"Retrigger all card {C:attention}held in hand{} abilities",
+					"All {C:attention}enhanced{} or {C:attention}editioned{} cards trigger",
+					"their abilities while held in hand",
+					"{C:inactive}(#1# + #2#)"
+				},
+			},
+			["j_fuseforce_high_noon"] = {
+				["name"] = "High Noon",
+				["text"] = {
+					"Each scoring card gives {C:mult}+#1#{}",
+					"Mult for every {C:money}$#2#{} you have",
+					"Retrigger each card with a {C:attention}rank{} that",
+					"matches a {C:attention}digit{} of your current money",
+					"Retrigger all played cards",
+					"in {C:attention}final hand{} of the round",
+					"{C:inactive}(Currently {C:mult}+#3#{C:inactive} Mult)",
+					"{C:inactive}(#4# + #5#)"
 				},
 			},
 			["j_fuseforce_lighthouse"] = {
@@ -1816,6 +1198,18 @@ return {
 					"Gains {C:mult}+#6#{} Mult when this turns a {C:attention}Mult{}, {C:attention}Wild{}, or {C:attention}Glass{} to {C:attention}Gold",
 					"Gains {C:money}$#2#{} when this turns #7#{C:inactive}(#8#){} of any other {C:attention}enhanced{} card to {C:attention}Gold",
 					"{C:inactive}(#9# + #10# + #11#)"
+				},
+			},
+			["j_fuseforce_space_station"] = {
+				["name"] = "Space Station",
+				["text"] = {
+					"All {C:planet}Planet{} cards and {C:planet}Celestial Packs{} in the shop are {C:attention}free",
+					"Earn {C:money}$#1#{} at end of round per unique {C:planet}Planet{} card used this run",
+					"Earn {C:money}$#1#{} any time a {C:planet}Planet{} card is used",
+					"Create a free a {C:attention}Meteor Tag{} when {C:attention}Boss Blind{} is defeated",
+					"{C:attention}+1{} voucher, booster, and card slot available in shop",
+					"{C:inactive}(Currently {C:money}$#2#{C:inactive})",
+					"{C:inactive}(#3# + #4# + #5#)"
 				},
 			},
 			["j_fuseforce_gold_alloy"] = {
