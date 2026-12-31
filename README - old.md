@@ -1,5 +1,42 @@
 ## changelog
 
+V1.3.2c
+
+Bugfixes:
+Easter Egg now applies Tarot bonus to Hermit and Temperence in booster packs.
+Rewards Card no longer conflicts with other debt jokers, but still has a delayed update requiring hover over.
+Soothsayer was spawning too many planets at end of round, now fixed.
+Paranormal Joker's upgrade text will no longer appear multiple times when blueprinted.
+Cactus Juice no longer spawns extra cards if you have Two-Heads.
+Shadow can no longer be used on jokers that are already negative when using it's Minus Deck effect.
+Suitable partner no longer crashes when used unboosted.
+(b) No longer requires Amulet/Talisman.
+(c) Fixed backwards values on Melancholy Joker
+
+Balance:
+All fusions are now $2 more expensive to match closer to the original mod's prices, and for general balance.
+Skipper gives half as much XMult from sell value. Fused jokers have such high sell costs that it was making Skipper too strong.
+Energy Drink now takes on the chips from Icecream to make it a fusion worth getting even if you aren't using a straight build.
+Kintsugi now scores XMult in two separate amounts as a small buff.
+Paranormal Joker gives half as much XMult for used Spectrals.
+Art Heist (Ortalab) nerfed to now have a scaling required amount of consumables as it was getting out of hand.
+Lich (Ortalab) remade to help with a bug. Didn't even help. Oops. New effect is regular Grave Digger that is worth selling in a boss blind.
+
+other:
+Gold fusions are no longer on by default.
+Extortion renamed to Price Gouging and given new art.
+Onwards partner now displays +Chips the same way Flag Bearer displays +mult, by adding the discards into the amount.
+Stew and Dumplings renamed to Perpetual Stew.
+
+Fusions: Banana Bunch, Peak Performance, Hitchhiker, Gold Miner, Theatre, You Don't Know Joker, Horizontal Joker
+
+Extra Credit Fusions: Art Heist, Electrum Joker, Blast Furnace, Orange Card, String Theory, Flag Carrier, Blue Planet
+
+Partners: Hexxed, Cull, Squeeze
+
+Remaining Bugs:
+The fusion vouchers do not correct the joker sell value when rental is removed, and they dont update sticker status instantly. Divine Partner can on rare occasion refund $1 on rerolls after buying a free planet. Onward Partner cannot display a message to show it lost Chips, any attempt to make it do so gives nonsense "card = nil" crashes. Rewards Card can be slightly abused by buying things before it updates its values. Bargaining Chips doesn't show confirmation message of the blind being counted. Card Collection says "+1 Joker" even when it gives +2. Having 3 cards that can all fuse with each to make 3 different fusions bugs out the fusion selection and prevents any from being fused.
+
 V1.3.1
 
 Bugfixes:

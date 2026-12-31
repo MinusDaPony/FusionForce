@@ -1,52 +1,12 @@
 Fusion_Force = SMODS.current_mod
 FusionForce_Config = Fusion_Force.config
 
---copied from Tsunami, configs are confusing.
-Fusion_Force.config_tab = function()
-	return {
-		n = G.UIT.ROOT,
-		config = { align = "m", r = 0.1, padding = 0.1, colour = G.C.BLACK, minw = 8, minh = 6 },
-		nodes = {
-			{ n = G.UIT.R, config = { align = "cl", padding = 0, minh = 0.1 }, nodes = {} },
-
-			{
-				n = G.UIT.R,
-				config = { align = "cl", padding = 0 },
-				nodes = {
-					{
-						n = G.UIT.C,
-						config = { align = "cl", padding = 0.05 },
-						nodes = {
-							create_toggle { col = true, label = "", scale = 1, w = 0, shadow = true, ref_table = FusionForce_Config, ref_value = "No_gold_fusions" },
-						}
-					},
-					{
-						n = G.UIT.C,
-						config = { align = "c", padding = 0 },
-						nodes = {
-							{ n = G.UIT.T, config = { text = "Disable gold rarity fusions", scale = 0.45, colour = G.C.UI.TEXT_LIGHT } },
-						}
-					},
-				}
-			},
-
-		}
-	}
-end
-
 SMODS.current_mod.optional_features = function()
     return {
         retrigger_joker = true,
         quantum_enhancements = true
     }
 end
-
-SMODS.Atlas {
-    key = "modicon",
-    path = "icon.png",
-    px = 34,
-    py = 34
-}
 
 if next(SMODS.find_mod("ortalab")) then
 	SMODS.load_file("FusionVirtues.lua")()
@@ -56,13 +16,15 @@ if next(SMODS.find_mod("extracredit")) then
 	SMODS.load_file("FusionExtra.lua")()
 end
 
-if next(SMODS.find_mod("partner")) then
-	SMODS.load_file("FusionPartners.lua")()
-end
+--Fusion Partners are no longer being coded here. They are instead a part of the Partner Force mod.
+--if next(SMODS.find_mod("partner")) then
+--	SMODS.load_file("FusionPartners.lua")()
+--end
 
-if not FusionForce_Config.No_gold_fusions then
-	SMODS.load_file("FusionForceGold.lua")()
-end
+--Gold Fusions will likely return as Cryptid crossmod, but for now they are just not something I want to include.
+--if not FusionForce_Config.No_gold_fusions then
+--	SMODS.load_file("FusionForceGold.lua")()
+--end
 
 SMODS.Atlas({
     key = 'fuseforce_consumables',
@@ -542,7 +504,7 @@ SMODS.Voucher {
 		}
 	end,
     calculate = function(self, card, context)
-        if context.card_added and context.card.ability.set == 'Joker' then
+        if (context.card_added and context.card.ability.set == 'Joker') or context.before then
             for i = 1, #G.jokers.cards do
                 local card = G.jokers.cards[i]
                 local rarity = card.config.center.rarity
@@ -601,7 +563,7 @@ SMODS.Voucher {
 		}
 	end,
     calculate = function(self, card, context)
-        if context.card_added and context.card.ability.set == 'Joker' then
+        if (context.card_added and context.card.ability.set == 'Joker') or context.before then
             for i = 1, #G.jokers.cards do
                 local card = G.jokers.cards[i]
                 local rarity = card.config.center.rarity
@@ -667,7 +629,63 @@ SMODS.Back {
 	end
 }
 
---if card sleeves enabled. I assuem this is how this is meant to be done?
+SMODS.Back {
+	key = "poxydeck",
+    name = "Poxy Deck",
+	unlocked = false,
+	--discovered = true,
+	atlas = "fuseforce_decks",
+	pos = { x = 1, y = 0 },
+	loc_vars = function(self, info_queue, back)
+	return {
+        vars = {
+            localize { type = 'name_text', key = 'c_fuseforce_shadow', set = 'Spectral' }
+        }
+    }
+	end,
+    calculate = function(self, back, context)
+        if (context.round_eval and G.GAME.last_blind and G.GAME.last_blind.boss) or context.skip_blind then
+            if G.GAME.selected_sleeve == "sleeve_fuseforce_poxysleeve" then
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        local spawn_shadow = SMODS.create_card({area = G.consumeables, set = 'Spectral', key = 'c_fuseforce_shadow', edition = 'e_negative'})
+                        spawn_shadow:add_to_deck()
+                        G.consumeables:emplace(spawn_shadow)
+                        return true
+                    end
+                }))
+            elseif #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        local spawn_shadow = SMODS.create_card({area = G.consumeables, set = 'Spectral', key = 'c_fuseforce_shadow'})
+                        spawn_shadow:add_to_deck()
+                        G.consumeables:emplace(spawn_shadow)
+                        G.GAME.consumeable_buffer = 0
+                        return true
+                    end
+                }))
+            end
+        end
+    end,
+    locked_loc_vars = function(self, info_queue, back)
+        local other_name = localize('k_unknown')
+        if G.P_CENTERS['b_fuseforce_minusdeck'].unlocked then
+            other_name = localize { type = 'name_text', set = 'Back', key = 'b_fuseforce_minusdeck' }
+        end
+        return {
+            vars = {
+                other_name,
+                localize { type = 'name_text', set = 'Stake', key = 'stake_green' },
+                colours = { get_stake_col(3) }
+            }
+        }
+    end,
+    check_for_unlock = function(self, args)
+        return args.type == 'win_deck' and get_deck_win_stake('b_fuseforce_minusdeck') >= 3
+    end
+}
+
+--if card sleeves enabled. I assume this is how this is meant to be done?
 if next(SMODS.find_mod('CardSleeves')) then
 SMODS.Atlas({
     key = 'fuseforce_sleeves',
@@ -704,6 +722,46 @@ CardSleeves.Sleeve {
         }
     }
 	end
+}
+
+CardSleeves.Sleeve {
+	key = "poxysleeve",
+    name = "Poxy Sleeve",
+	unlocked = false,
+	--discovered = true,
+    unlock_condition = { deck = "b_fuseforce_minusdeck", stake = "stake_green" },
+	atlas = "fuseforce_sleeves",
+	pos = { x = 1, y = 0 },
+	loc_vars = function(self, info_queue, back)
+    local key, vars
+    if self.get_current_deck_key() == "b_fuseforce_poxydeck" then
+        key = self.key .. "_alt"
+    else
+        key = self.key
+    end
+	return {
+        key = key,
+        vars = {
+            localize { type = 'name_text', key = 'c_fuseforce_shadow', set = 'Spectral' }
+        }
+    }
+	end,
+    calculate = function(self, sleeve, context)
+        if (context.round_eval and G.GAME.last_blind and G.GAME.last_blind.boss) or context.skip_blind then
+            if self.get_current_deck_key() ~= "b_fuseforce_poxydeck" and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        local spawn_shadow = SMODS.create_card({area = G.consumeables, set = 'Spectral', key = 'c_fuseforce_shadow'})
+                        spawn_shadow:add_to_deck()
+                        G.consumeables:emplace(spawn_shadow)
+                        G.GAME.consumeable_buffer = 0
+                        return true
+                    end
+                }))
+            end
+        end
+    end
 }
 end
 
@@ -786,7 +844,7 @@ SMODS.Joker {
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
-	eternal_compat = false,
+	eternal_compat = true,
 	perishable_compat = true,
 	attributes = {"xmult", "food", "scaling", "generation", "tag", "skip"},
 	atlas = "fuseforce_jokers",
@@ -819,7 +877,8 @@ SMODS.Joker {
         if context.tag_added and not context.blueprint and not context.retrigger_joker then
             card.ability.extra.tag = context.tag_added.key
         end
-        if context.skip_blind and not context.blueprint and not context.retrigger_joker then
+        --if context.skip_blind and not context.blueprint and not context.retrigger_joker then
+        if context.skip_blind then
             G.E_MANAGER:add_event(Event({
                 func = (function() 
                     add_tag(Tag(card.ability.extra.tag))
@@ -989,7 +1048,7 @@ SMODS.Joker {
 	blueprint_compat = true,
 	eternal_compat = true,
 	perishable_compat = true,
-	attributes = {"mult", "ace", "chips", "enhancements", "generation", "rank"},
+	attributes = {"mult", "ace", "chips", "seals", "generation", "rank"},
     atlas = "fuseforce_jokers",
     pos = {x = 4, y = 0},
     artist_credits = {'luna'},
@@ -1613,12 +1672,20 @@ SMODS.Joker {
 			chips = 0,
 			countdown = 2,
 			count = 0,
+            stone_tally = 0,
 			joker1 = "j_marble",
 			joker2 = "j_stone"
     	}
 	},
     loc_vars = function(self, info_queue, card)
 	info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
+    card.ability.stone_tally = 0
+        if G.playing_cards then
+            for k, v in pairs(G.playing_cards) do
+                if v.config.center == G.P_CENTERS.m_stone then card.ability.stone_tally = card.ability.stone_tally+1 end
+            end
+        end
+        card.ability.extra.chips = card.ability.extra.chips_add*(card.ability.stone_tally or 0)
     return {
 		vars = { 
     		card.ability.extra.chips_add,
@@ -1630,15 +1697,6 @@ SMODS.Joker {
 		}
 	}
     end,
-	set_ability = function(self, card, initial, delay_sprites)
-		card.ability.stone_tally = 0
-    	    if G.playing_cards then
-                for k, v in pairs(G.playing_cards) do
-                    if v.config.center == G.P_CENTERS.m_stone then card.ability.stone_tally = card.ability.stone_tally+1 end
-                end
-            end
-    	    card.ability.extra.chips = card.ability.extra.chips_add*(card.ability.stone_tally or 0)
-    	end,
     calculate = function(self, card, context)
     	if context.individual and context.cardarea == G.play and
     	context.other_card.ability.effect == 'Stone Card' and not (context.blueprint_card or card).getting_sliced then
@@ -1982,25 +2040,25 @@ SMODS.Joker {
     end,
 	calculate = function(self, card, context)
 		if context.pre_discard then
-                if SMODS.pseudorandom_probability(card, 'solar_radiation', 1, card.ability.extra.odds) then
-                local text,disp_text = G.FUNCS.get_poker_hand_info(G.hand.highlighted)
-                    card_eval_status_text(context.blueprint_card or card, 'extra', nil, nil, nil, {message = localize('k_upgrade_ex')})
-                    update_hand_text({sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3}, {handname=localize(text, 'poker_hands'),chips = G.GAME.hands[text].chips, mult = G.GAME.hands[text].mult, level=G.GAME.hands[text].level})
-                    level_up_hand(context.blueprint_card or card, text, nil, 1)
-                    update_hand_text({sound = 'button', volume = 0.7, pitch = 1.1, delay = 0}, {mult = 0, chips = 0, handname = '', level = ''})
-                end
+            if SMODS.pseudorandom_probability(card, 'solar_radiation', 1, card.ability.extra.odds) then
+            local text,disp_text = G.FUNCS.get_poker_hand_info(G.hand.highlighted)
+                card_eval_status_text(context.blueprint_card or card, 'extra', nil, nil, nil, {message = localize('k_upgrade_ex')})
+                update_hand_text({sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3}, {handname=localize(text, 'poker_hands'),chips = G.GAME.hands[text].chips, mult = G.GAME.hands[text].mult, level=G.GAME.hands[text].level})
+                level_up_hand(context.blueprint_card or card, text, nil, 1)
+                update_hand_text({sound = 'button', volume = 0.7, pitch = 1.1, delay = 0}, {mult = 0, chips = 0, handname = '', level = ''})
             end
-    		
-    		if context.cardarea == G.jokers  and context.before then
-                if SMODS.pseudorandom_probability(card, 'solar_radiation', 1, card.ability.extra.odds) then
-                    return {
-                        card = card,
-                        level_up = true,
-                        message = localize('k_level_up_ex')
-                    }
-                end
+        end
+        
+        if context.cardarea == G.jokers  and context.before then
+            if SMODS.pseudorandom_probability(card, 'solar_radiation', 1, card.ability.extra.odds) then
+                return {
+                    card = card,
+                    level_up = true,
+                    message = localize('k_level_up_ex')
+                }
             end
-    	end
+        end
+    end
 }
 
 FusionJokers.fusions:register_fusion {
@@ -2230,7 +2288,8 @@ SMODS.Joker {
     config = {
 		extra = {	
 			chips = 0,
-			chips_add = 2,
+			chips_add = 4,
+			chips_add_add = 2,
 			joker1 = "j_bull",
 			joker2 = "j_matador"
     	}
@@ -2241,6 +2300,7 @@ SMODS.Joker {
 		vars = {
 			card.ability.extra.chips,
 			card.ability.extra.chips_add,
+			card.ability.extra.chips_add_add,
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
 		}
@@ -2261,7 +2321,7 @@ SMODS.Joker {
                 end
     	end
         if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss and not context.repetition and not context.retrigger_joker and not context.blueprint then
-            card.ability.extra.chips_add = card.ability.extra.chips_add + 2
+            card.ability.extra.chips_add = card.ability.extra.chips_add + card.ability.extra.chips_add_add
             return {
                 message = localize('k_upgrade_ex'),
                 colour = G.C.CHIPS
@@ -2376,7 +2436,7 @@ SMODS.Joker {
 	perishable_compat = true,
 	attributes = {"hand_type", "passive"},
 	atlas = "fuseforce_jokers",
-	pos = { x = 3, y = 2 },
+	pos = { x = 2, y = 11 },
     artist_credits = {'minus'},
     config = {
 		extra = {
@@ -2432,6 +2492,7 @@ local smods_four_fingers_ref = SMODS.four_fingers
         end
     return smods_four_fingers_ref(hand_type)
 end
+
 local smods_shortcut_ref = SMODS.shortcut
     function SMODS.shortcut()
         if next(SMODS.find_card('j_fuseforce_four_inch_gap')) then
@@ -2439,41 +2500,24 @@ local smods_shortcut_ref = SMODS.shortcut
         end
     return smods_shortcut_ref()
 end
---local athr = CardArea.add_to_highlighted
---function CardArea:add_to_highlighted(card, silent)
---	if self.config.type ~= 'shop' and self.config.type ~= 'joker' and self.config.type ~= 'consumeable' and (#SMODS.find_card("j_fuseforce_four_inch_gap") >= 1) then
---		local id = card:get_id()
---		local matches = 0
---		for i = 1, #self.highlighted do
---			if self.highlighted[i]:get_id() == id then
---				matches = matches + 1
---			end
---		end
---		if matches == 0 then
---			self.highlighted[#self.highlighted + 1] = card
---			card:highlight(true)
---			if not silent then play_sound('cardSlide1') end
---			self:parse_highlighted()
---			return
---		end
---	end
---	athr(self, card, silent)
---end
+
 local hover = Card.hover
 function Card:hover()
     hover(self)
-    if self.config.center_key == 'j_fuseforce_four_inch_gap' and self.T.w == G.CARD_W and self.config.center.discovered then
-        ease_value(self.T, 'w', -(self.T.w*0.25), nil, nil, nil, nil, 'elastic')
-        --ease_value(self.T, 'h', self.T.h, nil, nil, nil, nil, 'elastic')
+    if self.config.center_key == 'j_fuseforce_four_inch_gap' and self.config.center.discovered then
+        --self:juice_up()
+        self.config.center.pos = {x = 3, y = 11}
+        self:set_sprites(self.config.center)
     end
 end
 
 local stop_hover = Card.stop_hover
 function Card:stop_hover()
     stop_hover(self)
-    if self.config.center_key == 'j_fuseforce_four_inch_gap' and self.T.w < G.CARD_W and self.config.center.discovered then
-        ease_value(self.T, 'w', G.CARD_W - self.T.w)
-        --ease_value(self.T, 'h', G.CARD_H - self.T.h)
+    if self.config.center_key == 'j_fuseforce_four_inch_gap' and self.config.center.discovered then
+        --self:juice_up()
+        self.config.center.pos = {x = 2, y = 11}
+        self:set_sprites(self.config.center)
     end
 end
 
@@ -2543,7 +2587,7 @@ SMODS.Joker {
                 x_mult = card.ability.extra.x_mult
             }
         end
-        if context.check_enhancement and context.other_card:is_suit(G.GAME.current_round.fuseforce_cavepainting_card.suit) and not context.blueprint and not context.retrigger_joker then
+        if context.check_enhancement and context.other_card.base and context.other_card.base.suit == G.GAME.current_round.fuseforce_cavepainting_card.suit and not context.blueprint and not context.retrigger_joker then
             return {
 	            m_wild = true -- make cards function as wild cards
             }
@@ -2621,7 +2665,7 @@ SMODS.Joker {
         if context.skip_blind then
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars
             return {
-                message = '$2',
+                --message = '$2',
                 dollars = card.ability.extra.dollars,
                     delay = 0.45,
                     func = function() -- This is for timing purposes, it runs after the dollar manipulation
@@ -2872,7 +2916,7 @@ SMODS.Joker {
 	key = "dye_pack",
 	name = "Dye Pack",
 	rarity = "fuse_fusion",
-	cost = 20,
+	cost = 24,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -2936,7 +2980,7 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_burglar" },
 		{ name = "j_trading" },
-	}, cost = 8, result_joker = "j_fuseforce_dye_pack"
+	}, cost = 12, result_joker = "j_fuseforce_dye_pack"
 }
 
 SMODS.Joker {
@@ -2976,29 +3020,53 @@ SMODS.Joker {
     end,
 	calculate = function(self, card, context)
     --    if context.before and context.cardarea == G.play then
-        if context.before or (context.individual and context.cardarea == G.play and (context.other_card:get_id() == 8)) and G.GAME.dollars <= card.ability.extra.dollars then
-            if SMODS.pseudorandom_probability(card, 'scratch', 2, card.ability.extra.odds) then
-                return {
-                    extra = {
-                        message = localize('k_plus_tarot'),
-                        message_card = card,
-                        func = function() -- This is for timing purposes, everything here runs after the message
-                            G.E_MANAGER:add_event(Event({
-                                func = (function()
-                                    SMODS.add_card {
-                                        set = 'Tarot',
-                                        edition = 'e_negative',
-                                        key_append = 'scratch' -- Optional, useful for manipulating the random seed and checking the source of the creation in `in_pool`.
-                                    }
-                                    return true
-                                end)
-                            }))
-                        end
-                    },
-                }
-            else
-                if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
-                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+        if context.before or (context.individual and context.cardarea == G.play and (context.other_card:get_id() == 8)) then
+            if G.GAME.dollars <= card.ability.extra.dollars then
+                if SMODS.pseudorandom_probability(card, 'scratch', 2, card.ability.extra.odds) then
+                    return {
+                        extra = {
+                            message = localize('k_plus_tarot'),
+                            message_card = card,
+                            func = function() -- This is for timing purposes, everything here runs after the message
+                                G.E_MANAGER:add_event(Event({
+                                    func = (function()
+                                        SMODS.add_card {
+                                            set = 'Tarot',
+                                            edition = 'e_negative',
+                                            key_append = 'scratch' -- Optional, useful for manipulating the random seed and checking the source of the creation in `in_pool`.
+                                        }
+                                        return true
+                                    end)
+                                }))
+                            end
+                        },
+                    }
+                else
+                    if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                    G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+                        return {
+                            extra = {
+                                message = localize('k_plus_tarot'),
+                                message_card = card,
+                                func = function() -- This is for timing purposes, everything here runs after the message
+                                    G.E_MANAGER:add_event(Event({
+                                        func = (function()
+                                            SMODS.add_card {
+                                                set = 'Tarot',
+                                                key_append = 'scratch' -- Optional, useful for manipulating the random seed and checking the source of the creation in `in_pool`.
+                                            }
+                                            G.GAME.consumeable_buffer = 0
+                                            return true
+                                        end)
+                                    }))
+                                end
+                            },
+                        }
+                    end
+                end
+            elseif G.GAME.dollars > card.ability.extra.dollars then
+                if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and SMODS.pseudorandom_probability(card, 'scratch', 2, card.ability.extra.odds) then
+                    G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                     return {
                         extra = {
                             message = localize('k_plus_tarot'),
@@ -3018,29 +3086,6 @@ SMODS.Joker {
                         },
                     }
                 end
-            end
-        end
-
-        if context.before or (context.individual and context.cardarea == G.play and (context.other_card:get_id() == 8)) and G.GAME.dollars > card.ability.extra.dollars then
-            if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and SMODS.pseudorandom_probability(card, 'scratch', 2, card.ability.extra.odds) then
-                return {
-                    extra = {
-                        message = localize('k_plus_tarot'),
-                        message_card = card,
-                        func = function() -- This is for timing purposes, everything here runs after the message
-                            G.E_MANAGER:add_event(Event({
-                                func = (function()
-                                    SMODS.add_card {
-                                        set = 'Tarot',
-                                        key_append = 'scratch' -- Optional, useful for manipulating the random seed and checking the source of the creation in `in_pool`.
-                                    }
-                                    G.GAME.consumeable_buffer = 0
-                                    return true
-                                end)
-                            }))
-                        end
-                    },
-                }
             end
         end
     end
@@ -3143,20 +3188,19 @@ SMODS.Joker {
 	key = "cut_and_pasted",
 	name = "Cut and Pasted Joker",
 	rarity = "fuse_fusion",
-	cost = 22,
+	cost = 24,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
 	eternal_compat = true,
 	perishable_compat = true,
-	attributes = {"joker_slot", "mult", "xmult", "retrigger", "scaling"},
+	attributes = {"joker_slot", "xmult", "retrigger", "scaling"},
 	atlas = "fuseforce_jokers",
 	pos = { x = 4, y = 4 },
     artist_credits = {'minus'},
     config = {
 		extra = {
-			mult = 1,
-			mult_gain = 1,
+            xmult = 1,
 			joker1 = "j_hanging_chad",
 			joker2 = "j_stencil"
     	}
@@ -3164,39 +3208,26 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
 	return {
 		vars = {
-			card.ability.extra.mult,
-			card.ability.extra.mult_gain,
-            G.jokers and math.max(1, (G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_fuseforce_cut_and_pasted", true)) or 1,
+            1 + card.ability.extra.xmult,
+            (G.jokers and math.max(1, (G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_fuseforce_cut_and_pasted", true)) + #SMODS.find_card("j_fuseforce_stencil", true) + card.ability.extra.xmult) or 1,
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
 		}
 	}
     end,
 	calculate = function(self, card, context)
-        if context.selling_card and context.card.ability.set == 'Joker' and not context.blueprint and not context.retrigger_joker then
-            card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_gain
-            return {
-                message = localize('k_upgrade_ex')
-            }
-        end
         if context.joker_main then
             return {
                 x_mult = math.max(1,
-                    (G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_fuseforce_cut_and_pasted", true)
+                    (G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_fuseforce_cut_and_pasted", true) + #SMODS.find_card("j_fuseforce_stencil", true) + card.ability.extra.xmult
                 )
             }
         end
-        if context.repetition and context.cardarea == G.play and context.other_card == context.scoring_hand[1] and (G.GAME.starting_params.play_limit - #G.play.cards) > 0 then
+        --if context.repetition and context.cardarea == G.play and context.other_card == context.scoring_hand[1] and (G.GAME.starting_params.play_limit - #G.play.cards) > 0 then
+        if context.repetition and context.cardarea == G.play and context.other_card == context.scoring_hand[1] then
             return {
-                --mult = card.ability.extra.mult,
-                --repetitions = card.ability.extra.repetitions
-                --repetitions = math.max(1, (G.GAME.starting_params.play_limit - #G.play.cards) )
-                repetitions = G.GAME.starting_params.play_limit - #G.play.cards
-            }
-        end
-        if context.individual and context.cardarea == G.play and context.other_card == context.scoring_hand[1] then
-            return {
-                mult = card.ability.extra.mult
+                repetitions = math.max(1, (G.GAME.starting_params.play_limit - #G.play.cards) )
+                --repetitions = G.GAME.starting_params.play_limit - #G.play.cards
             }
         end
     end
@@ -3206,7 +3237,7 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_hanging_chad" },
 		{ name = "j_stencil" },
-	}, cost = 10, result_joker = "j_fuseforce_cut_and_pasted"
+	}, cost = 12, result_joker = "j_fuseforce_cut_and_pasted"
 }
 
 if not next(SMODS.find_mod("extracredit")) then
@@ -3214,13 +3245,13 @@ SMODS.Joker {
 	key = "alloy",
 	name = "Alloy Joker",
 	rarity = "fuse_fusion",
-	cost = 15,
+	cost = 21,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = false,
 	eternal_compat = true,
 	perishable_compat = true,
-	attributes = {"xmult", "enhancements", "economy"},
+	attributes = {"xmult", "enhancements", "economy", "full_deck"},
 	atlas = "fuseforce_jokers",
 	pos = { x = 1, y = 3 },
     artist_credits = {'minus'},
@@ -3228,15 +3259,28 @@ SMODS.Joker {
 		extra = {
 			x_mult = 1.5,
 			dollars = 3,
+			x_mult_gold = 0.2,
+			dollars_gold = 4,
 			joker1 = "j_ticket",
 			joker2 = "j_steel_joker"
     	}
 	},
     loc_vars = function(self, info_queue, card)
+    local alloy_tally = 0
+        if G.playing_cards then
+            for _, playing_card in ipairs(G.playing_cards) do
+                if SMODS.has_enhancement(playing_card, 'm_steel') or SMODS.has_enhancement(playing_card, 'm_gold') then
+                    alloy_tally = alloy_tally + 1
+                end
+            end
+        end
 	return {
 		vars = {
 			card.ability.extra.x_mult,
 			card.ability.extra.dollars,
+			card.ability.extra.x_mult_gold,
+			card.ability.extra.dollars_gold,
+            1 + card.ability.extra.x_mult_gold * alloy_tally,
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
 		}
@@ -3244,7 +3288,6 @@ SMODS.Joker {
     end,
 	calculate = function(self, card, context)
         if context.individual and context.cardarea == G.hand and context.end_of_round and not context.blueprint and not context.retrigger_joker then
-            --if next(SMODS.get_enhancements(other_card)) and other_card.steel then
             if SMODS.has_enhancement(context.other_card, 'm_steel') then
                 if context.other_card.debuff then
                     return {
@@ -3277,16 +3320,43 @@ SMODS.Joker {
             return {
                 x_mult = card.ability.extra.x_mult
             }
+            end
+        end
+        if context.individual and context.cardarea == G.play then
+            if SMODS.has_enhancement(context.other_card, 'm_gold') or SMODS.has_enhancement(context.other_card, 'm_steel') then
+                G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars_gold
+                    return {
+                        dollars = card.ability.extra.dollars_gold,
+                        func = function() -- This is for timing purposes, it runs after the dollar manipulation
+                            G.E_MANAGER:add_event(Event({
+                                func = function()
+                                    G.GAME.dollar_buffer = 0
+                                    return true
+                                end
+                            }))
+                        end
+                    }
+            end
+        end
+        if context.joker_main then
+            local alloy_tally = 0
+            for _, playing_card in ipairs(G.playing_cards) do
+                if SMODS.has_enhancement(playing_card, 'm_steel') or SMODS.has_enhancement(playing_card, 'm_gold') then
+                    alloy_tally = alloy_tally + 1
+                end
+        end
+        return {
+            x_mult = 1 + card.ability.extra.x_mult_gold * alloy_tally,
+        }
         end
     end
-end
 }
 
 FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_ticket" },
 		{ name = "j_steel_joker" },
-	}, cost = 8, result_joker = "j_fuseforce_alloy"
+	}, cost = 14, result_joker = "j_fuseforce_alloy"
 }
 end
 
@@ -3372,7 +3442,7 @@ SMODS.Joker {
                 }
             end
         end
-        if (context.joker_main or context.using_consumeable or context.setting_blind) and not context.blueprint and not context.retrigger_joker then
+        if (context.joker_main or context.using_consumeable or context.setting_blind or context.discard) and not context.blueprint and not context.retrigger_joker then
             local midas_tally = 0
             for _, playing_card in ipairs(G.playing_cards) do
                 if SMODS.has_enhancement(playing_card, 'm_gold') and playing_card:get_id() == 13 then
@@ -3648,7 +3718,7 @@ SMODS.Joker {
     key = "greener_joker",
     name = "Greener Joker",
     rarity = "fuse_fusion",
-    cost = 22,
+    cost = 20,
 	unlocked = true,
 	discovered = false,
     blueprint_compat = true,
@@ -3661,7 +3731,7 @@ SMODS.Joker {
     config = {
 		extra = {
             mult = 0,
-            mult_mod = 5,
+            mult_mod = 1,
             joker1 = "j_flower_pot", 
             joker2 = "j_green_joker"
     	}
@@ -3763,14 +3833,14 @@ FusionJokers.fusions:register_fusion {
     jokers = {
         { name = "j_flower_pot" },
         { name = "j_green_joker", carry_stat = "mult"}
-    }, cost = 10, result_joker = "j_fuseforce_greener_joker"
+    }, cost = 8, result_joker = "j_fuseforce_greener_joker"
 }
 
 SMODS.Joker {
 	key = "paranormal",
 	name = "Paranormal Joker",
 	rarity = "fuse_fusion",
-	cost = 22,
+	cost = 24,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -3825,14 +3895,14 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_fortune_teller", },
 		{ name = "j_sixth_sense" },
-	}, cost = 10, result_joker = "j_fuseforce_paranormal"
+	}, cost = 12, result_joker = "j_fuseforce_paranormal"
 }
 
 SMODS.Joker {
 	key = "black_soul",
 	name = "Black Soul",
 	rarity = "fuse_fusion",
-	cost = 20,
+	cost = 19,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -3948,92 +4018,10 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_superposition", },
 		{ name = "j_seance" },
-	}, cost = 11, result_joker = "j_fuseforce_black_soul"
+	}, cost = 10, result_joker = "j_fuseforce_black_soul"
 }
---Minus here, I entirely stole Maratby's code. Comment text after this line is also stolen from Maratby.
----List of Cryptid Stake Keys, allows the sticker_inquisition function to default to Gold if Splash's Stake Sticker is any Cryptid Stake
----I am not doing this for other mods. Cryptid's Stakes are all above Gold (tmk) and the mod is popular enough to add support for it.
-Gtsun_Cryptid_Stakelist = {
-	"pink",
-	"brown",
-	"yellow",
-	"jade",
-	"cyan",
-	"gray",
-	"crimson",
-	"diamond",
-	"amber",
-	"bronze",
-	"quartz",
-	"ruby",
-	"glass",
-	"sapphire",
-	"emerald",
-	"platinum",
-	"verdant",
-	"ember",
-	"dawn",
-	"horizon",
-	"blossom",
-	"azure",
-	"ascendant",
 
-	---Sometimes they have the cry_ prefix so I'm adding both to cover all bases
-	"cry_pink",
-	"cry_brown",
-	"cry_yellow",
-	"cry_jade",
-	"cry_cyan",
-	"cry_gray",
-	"cry_crimson",
-	"cry_diamond",
-	"cry_amber",
-	"cry_bronze",
-	"cry_quartz",
-	"cry_ruby",
-	"cry_glass",
-	"cry_sapphire",
-	"cry_emerald",
-	"cry_platinum",
-	"cry_verdant",
-	"cry_ember",
-	"cry_dawn",
-	"cry_horizon",
-	"cry_blossom",
-	"cry_azure",
-	"cry_ascendant"
-}
----NOBODY EXPECTS THE STICKER INQUISITION
----Returns a sticker rank value which lets me check if the sticker for said center is above a certain stake rather than being equal to a certain stake
-function sticker_inquisition(the_center)
-	local sticker = get_joker_win_sticker(the_center)
-	local rank = 0
-	if sticker == "white" then
-		rank = 1
-	elseif sticker == "red" then
-		rank = 2
-	elseif sticker == "green" then
-		rank = 3
-	elseif sticker == "black" then
-		rank = 4
-	elseif sticker == "blue" then
-		rank = 5
-	elseif sticker == "purple" then
-		rank = 6
-	elseif sticker == "orange" then
-		rank = 7
-	elseif sticker == "gold" then
-		rank = 8
-	end
-	for index, value in pairs(Gtsun_Cryptid_Stakelist) do
-		if sticker == value then
-			rank = 8
-		end
-	end
-	return rank
-end
-
--- Minus here again! Okay now this bit of code here is stolen from Ortalab.
+-- This bit of code here is stolen from Ortalab
 -- Function modifies the amount of joker slots with an animation
 
 function modify_joker_slot_count(amount)
@@ -4092,7 +4080,7 @@ SMODS.Joker {
 	key = "bargaining_chips",
 	name = "Bargaining Chips",
 	rarity = "fuse_fusion",
-	cost = 18,
+	cost = 24,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = false,
@@ -4105,10 +4093,8 @@ SMODS.Joker {
     config = {
 		extra = {
 			count = 6,
-			raise = 0,
+			raise = 6,
 			slots = 1,
-		    stickerkey = "none",
-		    sticker = 0,
 			joker1 = "j_mr_bones",
 			joker2 = "j_loyalty_card"
     	}
@@ -4119,26 +4105,13 @@ SMODS.Joker {
 			card.ability.extra.count,
 			card.ability.extra.raise,
 			card.ability.extra.slots,
-            card.ability.extra.stickerkey,
-            math.max(0,math.floor((card.ability.extra.sticker) / 2.3)),
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
 		}
 	}
     end,
-	set_ability = function(self, card, initial, delay_sprites)
-		card.ability.extra.sticker = sticker_inquisition(G.P_CENTERS.j_fuseforce_bargaining_chips)
-		card.ability.extra.stickerkey = get_joker_win_sticker(G.P_CENTERS.j_fuseforce_bargaining_chips)
-	end,
     add_to_deck = function (self, card, from_debuff)
-        modify_joker_slot_count(1)
-        if card.ability.extra.sticker == 3 or card.ability.extra.sticker == 4 then
-			card.ability.extra.count = card.ability.extra.count - 1
-        elseif card.ability.extra.sticker == 5 or card.ability.extra.sticker == 6 then
-			card.ability.extra.count = card.ability.extra.count - 2
-        elseif card.ability.extra.sticker == 7 or card.ability.extra.sticker == 8 then
-			card.ability.extra.count = card.ability.extra.count - 3
-        end
+        modify_joker_slot_count(card.ability.extra.slots)
     end,
     remove_from_deck = function(self, card, from_debuff)
         modify_joker_slot_count(-card.ability.extra.slots)
@@ -4146,34 +4119,28 @@ SMODS.Joker {
 	calculate = function(self, card, context)
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint and not context.retrigger_joker then
             if G.GAME.chips / G.GAME.blind.chips >= 1.25 then -- See note about Talisman compatibility on the wiki
-                if card.ability.extra.raise >= card.ability.extra.count - 1 then
-                    modify_joker_slot_count(1)
+                if card.ability.extra.raise <= 1 then
                     card.ability.extra.slots = card.ability.extra.slots + 1
-                    card.ability.extra.raise = 0
+                    card.ability.extra.raise = 6
                     G.E_MANAGER:add_event(Event({
                         func = function()
                             G.hand_text_area.blind_chips:juice_up()
                             G.hand_text_area.game_chips:juice_up()
                             play_sound('negative')
+                            modify_joker_slot_count(1)
                             --card:start_dissolve()
-                            return {
-                                message = 'I bet my soul!',
-                                colour = G.C.DARK_EDITION
-                            }
+                            return true
                         end
                     }))
                 else
-                    card.ability.extra.raise = card.ability.extra.raise + 1
+                    card.ability.extra.raise = card.ability.extra.raise - 1
                     G.E_MANAGER:add_event(Event({
                         func = function()
                             G.hand_text_area.blind_chips:juice_up()
                             G.hand_text_area.game_chips:juice_up()
                             play_sound('chips2')
                             --card:start_dissolve()
-                            return {
-                                message = 'Raise',
-                                colour = G.C.DARK_EDITION
-                            }
+                            return true
                         end
                     }))
                 end
@@ -4186,14 +4153,14 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_mr_bones", },
 		{ name = "j_loyalty_card" },
-	}, cost = 8, result_joker = "j_fuseforce_bargaining_chips"
+	}, cost = 14, result_joker = "j_fuseforce_bargaining_chips"
 }
 
 SMODS.Joker {
 	key = "giant_beanstalk",
 	name = "Giant Beanstalk",
 	rarity = "fuse_fusion",
-	cost = 24,
+	cost = 26,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -4270,14 +4237,14 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_turtle_bean", },
 		{ name = "j_hit_the_road" },
-	}, cost = 10, result_joker = "j_fuseforce_giant_beanstalk"
+	}, cost = 12, result_joker = "j_fuseforce_giant_beanstalk"
 }
 
 SMODS.Joker {
 	key = "smurf",
 	name = "Smurf Joker",
 	rarity = "fuse_fusion",
-	cost = 24,
+	cost = 25,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -4345,14 +4312,14 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_wee", carry_stat = "chips" },
 		{ name = "j_blue_joker" },
-	}, cost = 11, result_joker = "j_fuseforce_smurf"
+	}, cost = 12, result_joker = "j_fuseforce_smurf"
 }
 
 SMODS.Joker {
 	key = "fused",
 	name = "Amalgamult",
 	rarity = "fuse_fusion",
-	cost = 16,
+	cost = 14,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = true,
@@ -4364,6 +4331,10 @@ SMODS.Joker {
     artist_credits = {'minus'},
     config = {
 		extra = {
+			xmult = 2,
+            dollars = 4,
+			mult = 6,
+            chips = 8,
 			joker1 = "j_joker",
 			joker2 = "j_misprint"
     	}
@@ -4371,6 +4342,10 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
 	return {
 		vars = {
+			card.ability.extra.xmult,
+			card.ability.extra.dollars,
+			card.ability.extra.mult,
+			card.ability.extra.chips,
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
 		}
@@ -4381,26 +4356,26 @@ SMODS.Joker {
             --if next(SMODS.find_mod("partner")) and next(SMODS.find_card("pnr_fuseforce_teamwork"))then
             if next(SMODS.find_mod("partner")) and (G.GAME.selected_partner == "pnr_fuseforce_teamwork" or G.GAME.selected_partner == "pnr_fuseforce_teamwork_1") then
                 return {
-                    chips = 8,
-                    mult = 6,
-                    xmult = 2,
-                    dollars = 4
+                    chips = card.ability.extra.chips,
+                    mult = card.ability.extra.mult,
+                    xmult = card.ability.extra.xmult,
+                    dollars = card.ability.extra.dollars
                 }
             elseif SMODS.pseudorandom_probability(card, 'fused', 1, 4, 'fused_joker', true) then
                 return {
-                    chips = 8
+                    chips = card.ability.extra.chips
                 }
             elseif SMODS.pseudorandom_probability(card, 'fused', 1, 3, 'fused_joker', true) then
                 return {
-                    mult = 6
+                    mult = card.ability.extra.mult
                 }
             elseif SMODS.pseudorandom_probability(card, 'fused', 1, 2, 'fused_joker', true) then
                 return {
-                    dollars = 4
+                    dollars = card.ability.extra.dollars
                 }
             else
                 return {
-                    xmult = 2
+                    xmult = card.ability.extra.xmult
                 }
             end
         end
@@ -4411,7 +4386,7 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_joker" },
 		{ name = "j_misprint" },
-	}, cost = 10, result_joker = "j_fuseforce_fused"
+	}, cost = 8, result_joker = "j_fuseforce_fused"
 }
 
 SMODS.Joker {
@@ -4506,7 +4481,7 @@ SMODS.Joker {
 	key = "chancer",
 	name = "Chancer",
 	rarity = "fuse_fusion",
-	cost = 22,
+	cost = 23,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = false,
@@ -4574,7 +4549,7 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_cloud_9" },
 		{ name = "j_oops" },
-	}, cost = 11, result_joker = "j_fuseforce_chancer"
+	}, cost = 12, result_joker = "j_fuseforce_chancer"
 }
 
 SMODS.Joker {
@@ -4690,7 +4665,7 @@ SMODS.Joker {
 	key = "shadowman",
 	name = "Shadowman",
 	rarity = "fuse_fusion",
-	cost = 22,
+	cost = 27,
 	unlocked = true,
 	discovered = false,
 	blueprint_compat = false,
@@ -4808,7 +4783,7 @@ FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_ring_master" },
 		{ name = "j_invisible" },
-	}, cost = 9, result_joker = "j_fuseforce_shadowman"
+	}, cost = 14, result_joker = "j_fuseforce_shadowman"
 }
 
 SMODS.Joker {
@@ -6153,7 +6128,7 @@ SMODS.Joker {
     config = {
 		extra = {	
 			dollars = 1,
-			x_mult_mod = 0.15,
+			x_mult_mod = 0.1,
 			joker1 = "j_constellation",
 			joker2 = "j_satellite"
     	}
@@ -6542,14 +6517,14 @@ SMODS.Joker {
 	blueprint_compat = true,
 	eternal_compat = true,
 	perishable_compat = true,
-	attributes = {"mult", "xmult", "rank", "face"},
+	attributes = {"xmult", "rank", "face"},
 	atlas = "fuseforce_jokers",
 	pos = { x = 5, y = 10 },
     artist_credits = {'minus'},
     config = {
-		extra = {	
-			mult = 15,
-            xmult = 0.5,
+		extra = {
+            mult = 1,
+            xmult = 1.6,
 			joker1 = "j_baron",
 			joker2 = "j_shoot_the_moon"
     	}
@@ -6573,19 +6548,19 @@ SMODS.Joker {
                 }
             else
                 return {
-                    mult = card.ability.extra.mult
+                    xmult = card.ability.extra.xmult
                 }
             end
         end
-        if context.joker_main then
+        if context.initial_scoring_step then
             local face_tally = 0
-            for _, playing_card in ipairs(G.hand.cards) do
+            for _, playing_card in ipairs(G.playing_cards) do
                 if playing_card:is_face() then
                     face_tally = face_tally + 1
                 end
             end
             return {
-                xmult = 1 + (card.ability.extra.xmult * face_tally)
+                mult = card.ability.extra.mult * face_tally
             }
         end
     end
@@ -6996,7 +6971,7 @@ SMODS.Joker {
 	attributes = {"mult", "chips", "modify_card", "perma_bonus", "face", "reset", "scaling" },
     atlas = "fuseforce_jokers",
     pos = {x = 1, y = 4},
-    artist_credits = {'minus'},
+    artist_credits = {'inkyst'},
     config = {
         extra = {
             chips = 5,
@@ -7383,7 +7358,7 @@ SMODS.Joker {
     config = {
 		extra = {
             mult = 5,
-            xmult = 1,
+            xmult = 0.5,
 			joker1 = "j_misprint",
 			joker2 = "j_abstract"
     	}
@@ -7406,7 +7381,7 @@ SMODS.Joker {
 			card.ability.extra.mult,
 			card.ability.extra.xmult,
 			card.ability.extra.mult * joker_count,
-			card.ability.extra.xmult * joker_count,
+			1 + (card.ability.extra.xmult * joker_count),
 			joker_count - neg_count,
     		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
     		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
@@ -7430,7 +7405,7 @@ SMODS.Joker {
             --end
             if #context.full_hand == (joker_count - neg_count) then
                 return {
-                    xmult = card.ability.extra.xmult * joker_count
+                    xmult = 1 + (card.ability.extra.xmult * joker_count)
                 }
             else
                 return {
@@ -7446,6 +7421,650 @@ FusionJokers.fusions:register_fusion {
 		{ name = "j_misprint", },
 		{ name = "j_abstract" },
 	}, cost = 10, result_joker = "j_fuseforce_horizontal"
+}
+
+SMODS.Joker {
+	key = "hologram_idol",
+	name = "VJoker",
+	rarity = "fuse_fusion",
+	cost = 21,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = true,
+	eternal_compat = true,
+	perishable_compat = false,
+	attributes = {"xmult", "suit", "rank", "scaling"},
+	atlas = "fuseforce_jokers",
+	pos = { x = 7, y = 5 },
+	soul_pos = { x = 7, y = 6,
+        draw = function(card, scale_mod, rotate_mod)
+            card.hover_tilt = card.hover_tilt * 1.5
+            card.children.floating_sprite:draw_shader('hologram', nil, card.ARGS.send_to_shader, nil,
+                card.children.center, 2 * scale_mod, 2 * rotate_mod)
+            card.hover_tilt = card.hover_tilt / 1.5
+        end
+    },
+    artist_credits = {'minus'},
+    config = {
+		extra = {	
+			x_mult = 1,
+			x_mult_mod = 0.25,
+            v_rank = 'Ace',
+            v_suit = 'Spades',
+            v_id = '14',
+			joker1 = "j_idol",
+			joker2 = "j_hologram"
+    	}
+	},
+    loc_vars = function(self, info_queue, card)
+	return {
+		vars = { 
+			card.ability.extra.x_mult+1,
+			card.ability.extra.x_mult_mod,
+            localize(card.ability.extra.v_rank, 'ranks'),
+            localize(card.ability.extra.v_suit, 'suits_plural'),
+            colours = { G.C.SUITS[card.ability.extra.v_suit] },
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
+		}
+	}
+    end,
+	calculate = function(self, card, context)
+        if context.individual and context.cardarea == G.play and
+            context.other_card:get_id() == card.ability.extra.v_id and
+            context.other_card:is_suit(card.ability.extra.v_suit) then
+            return {
+                x_mult = card.ability.extra.x_mult+1
+            }
+        end
+		if context.playing_card_added and not context.blueprint and not context.retrigger_joker then
+            card.ability.extra.x_mult = card.ability.extra.x_mult + #context.cards * card.ability.extra.x_mult_mod
+            return {
+                message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult+1 } },
+            }
+        end
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint and not context.retrigger_joker then
+            local rank = 'Ace'
+            local suit = 'Spades'
+            local id = '14'
+            local valid_idol_cards = {}
+            for _, playing_card in ipairs(G.playing_cards) do
+                if not SMODS.has_no_suit(playing_card) and not SMODS.has_no_rank(playing_card) then
+                    valid_idol_cards[#valid_idol_cards + 1] = playing_card
+                end
+            end
+            local idol_card = pseudorandom_element(valid_idol_cards, 'hologram_idol')
+            if idol_card then
+                rank = idol_card.base.value
+                suit = idol_card.base.suit
+                id = idol_card.base.id
+            end
+            card.ability.extra.v_rank = rank
+            card.ability.extra.v_suit = suit
+            card.ability.extra.v_id = id
+        end
+    end,
+    set_ability = function(self, card, initial, delay_sprites)
+        if G.playing_cards then
+            local rank = 'Ace'
+            local suit = 'Spades'
+            local id = '14'
+            local valid_idol_cards = {}
+            for _, playing_card in ipairs(G.playing_cards) do
+                if not SMODS.has_no_suit(playing_card) and not SMODS.has_no_rank(playing_card) then
+                    valid_idol_cards[#valid_idol_cards + 1] = playing_card
+                end
+            end
+            local idol_card = pseudorandom_element(valid_idol_cards, 'hologram_idol')
+            --local idol_card = pseudorandom_element(valid_idol_cards, 'hologram_idol' .. G.GAME.round_resets.ante)
+            if idol_card then
+                rank = idol_card.base.value
+                suit = idol_card.base.suit
+                id = idol_card.base.id
+            end
+            card.ability.extra.v_rank = rank
+            card.ability.extra.v_suit = suit
+            card.ability.extra.v_id = id
+        end
+    end
+}
+
+FusionJokers.fusions:register_fusion {
+	jokers = {
+		{ name = "j_idol" },
+		{ name = "j_hologram", carry_stat = "x_mult" },
+	}, cost = 8, result_joker = "j_fuseforce_hologram_idol"
+}
+
+SMODS.Joker {
+	key = "school_club",
+	name = "After-School Club",
+	rarity = "fuse_fusion",
+	cost = 22,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = true,
+	eternal_compat = true,
+	perishable_compat = true,
+	attributes = {"xmult", "suit", "spades", "clubs"},
+	atlas = "fuseforce_jokers",
+	pos = { x = 4, y = 11 },
+    artist_credits = {'minus'},
+    config = {
+		extra = {
+            xmult = 4,
+            x_mult = 3,
+			joker1 = "j_blackboard",
+			joker2 = "j_seeing_double"
+    	}
+	},
+    loc_vars = function(self, info_queue, card)
+	return {
+		vars = {
+			card.ability.extra.xmult,
+			card.ability.extra.xmult-1,
+			card.ability.extra.x_mult,
+			card.ability.extra.x_mult-1,
+            localize('Spades', 'suits_plural'),
+            localize('Clubs', 'suits_plural'),
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'}, 
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
+		}
+	}
+    end,
+	calculate = function(self, card, context)
+        if context.joker_main then
+            local held_black = true
+            local held_clubs = true
+            local play_black = 0
+            local play_clubs = 0
+            local play_other = 0
+            for _, playing_card in ipairs(G.hand.cards) do
+                if not playing_card:is_suit('Clubs', nil, true) and not playing_card:is_suit('Spades', nil, true) and not SMODS.has_enhancement(playing_card, 'm_wild') then
+                    held_black = false
+                    held_clubs = false
+                    break
+                elseif playing_card:is_suit('Spades', nil, true) and not SMODS.has_enhancement(playing_card, 'm_wild') then
+                    held_clubs = false
+                end
+            end
+--            for _, scoring_card in ipairs(G.play.cards) do
+--                if not scoring_card:is_suit('Clubs', nil, true) and not scoring_card:is_suit('Spades', nil, true) then
+--                    play_other = play_other + 1
+--                elseif scoring_card:is_suit('Spades', nil, true) then
+--                    play_black = play_black + 1
+--                elseif scoring_card:is_suit('Clubs', nil, true) then
+--                    play_clubs = play_clubs + 1
+--                end
+--            end
+            for i = 1, #context.scoring_hand do
+                if not SMODS.has_any_suit(context.scoring_hand[i]) then
+                    if context.scoring_hand[i]:is_suit('Clubs', true) and play_clubs == 0 then
+                        play_clubs = play_clubs + 1
+                    elseif context.scoring_hand[i]:is_suit('Spades', true) and play_black == 0 then
+                        play_black = play_black + 1
+                    elseif context.scoring_hand[i]:is_suit('Hearts', true) and play_other == 0 then
+                        play_other = play_other + 1
+                    elseif context.scoring_hand[i]:is_suit('Diamonds', true) and play_other == 0 then
+                        play_other = play_other + 1
+                    end
+                end
+            end
+            for i = 1, #context.scoring_hand do
+                if SMODS.has_any_suit(context.scoring_hand[i]) then
+                    if context.scoring_hand[i]:is_suit('Clubs', true) and play_clubs == 0 then
+                        play_clubs = play_clubs + 1
+                    elseif context.scoring_hand[i]:is_suit('Spades', true) and play_black == 0 then
+                        play_black = play_black + 1
+                    elseif context.scoring_hand[i]:is_suit('Hearts', true) and play_other == 0 then
+                        play_other = play_other + 1
+                    elseif context.scoring_hand[i]:is_suit('Diamonds', true) and play_other == 0 then
+                        play_other = play_other + 1
+                    end
+                end
+            end
+            if held_clubs then
+                if play_clubs > 0 and play_black > 0 then
+                    return {
+                        xmult = card.ability.extra.xmult,
+                        x_mult = card.ability.extra.x_mult
+                    }
+                elseif play_clubs > 0 and play_other > 0 then
+                    return {
+                        xmult = card.ability.extra.xmult,
+                        x_mult = card.ability.extra.x_mult-1
+                    }
+                else
+                    return {
+                        xmult = card.ability.extra.xmult
+                    }
+                end
+            elseif held_black then
+                if play_clubs > 0 and play_black > 0 then
+                    return {
+                        xmult = card.ability.extra.xmult-1,
+                        x_mult = card.ability.extra.x_mult
+                    }
+                elseif play_clubs > 0 and play_other > 0 then
+                    return {
+                        xmult = card.ability.extra.xmult-1,
+                        x_mult = card.ability.extra.x_mult-1
+                    }
+                else
+                    return {
+                        xmult = card.ability.extra.xmult-1
+                    }
+                end
+            elseif play_clubs > 0 then
+                if play_black > 0 then
+                    return {
+                        x_mult = card.ability.extra.x_mult
+                    }
+                elseif play_other > 0 then
+                    return {
+                        x_mult = card.ability.extra.x_mult-1
+                    }
+                end
+            end
+                
+        end
+    end
+}
+
+FusionJokers.fusions:register_fusion {
+	jokers = {
+		{ name = "j_blackboard", },
+		{ name = "j_seeing_double" },
+	}, cost = 10, result_joker = "j_fuseforce_school_club"
+}
+
+SMODS.Joker {
+    key = "devils_contract",
+    name = "Devil's Contract",
+    rarity = "fuse_fusion",
+    cost = 23,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = true,
+	eternal_compat = true,
+	perishable_compat = true,
+	attributes = {"xmult", "modify_card", "enhancements", "scaling", "generation", "seals"},
+    atlas = "fuseforce_jokers",
+    pos = {x = 6, y = 11},
+    artist_credits = {'minus'},
+    config = {
+        extra = {
+            x_mult = 1,
+            x_mult_mod = 0.2,
+			joker1 = "j_certificate",
+			joker2 = "j_vampire"
+        }
+    },
+    loc_vars = function(self,info_queue,card)
+    return {
+        vars = {
+            card.ability.extra.x_mult,
+            card.ability.extra.x_mult_mod,
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
+        }
+    }
+    end,
+    calculate = function(self,card,context)
+        if context.first_hand_drawn then
+            local _card = SMODS.create_card { set = "Base", enhancement = "m_gold", area = G.discard }
+            G.playing_card = (G.playing_card and G.playing_card + 1) or 1
+            _card.playing_card = G.playing_card
+            table.insert(G.playing_cards, _card)
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    G.hand:emplace(_card)
+                    _card:start_materialize()
+                    G.GAME.blind:debuff_card(_card)
+                    G.hand:sort()
+                    if context.blueprint_card then
+                        context.blueprint_card:juice_up()
+                    else
+                        card:juice_up()
+                    end
+                    SMODS.calculate_context({ playing_card_added = true, cards = { _card } })
+                    save_run()
+                    return true
+                end
+            }))
+            return nil, true -- This is for Joker retrigger purposes
+        end
+        if context.before and not context.blueprint and not context.retrigger_joker then
+            local enhanced = {}
+            for _, scored_card in ipairs(context.scoring_hand) do
+                if next(SMODS.get_enhancements(scored_card)) and not scored_card.debuff and not scored_card.vampired and not scored_card.seal then
+                    enhanced[#enhanced + 1] = scored_card
+                    scored_card.vampired = true
+                    local random_seal = SMODS.poll_seal {key = "fuseforce", guaranteed = true}
+                    scored_card:set_ability('c_base', nil, true)
+                    scored_card:set_seal(random_seal)
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            scored_card:juice_up()
+                            scored_card.vampired = nil
+                            return true
+                        end
+                    }))
+                end
+            end
+            if #enhanced > 0 then
+                card.ability.extra.x_mult = card.ability.extra.x_mult + card.ability.extra.x_mult_mod * #enhanced
+                return {
+                    message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult } },
+                    colour = G.C.MULT
+                }
+            end
+        end
+        if context.joker_main then
+            return {
+                xmult = card.ability.extra.x_mult
+            }
+        end
+    end
+}
+
+FusionJokers.fusions:register_fusion {
+    jokers = {
+        { name = "j_certificate" },
+        { name = "j_vampire", carry_stat = "x_mult"}
+    }, cost = 10, result_joker = "j_fuseforce_devils_contract"
+}
+
+SMODS.Joker {
+	key = "asl",
+	name = "Sign Language",
+	rarity = "fuse_fusion",
+	cost = 22,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = true,
+	eternal_compat = true,
+	perishable_compat = true,
+	attributes = {"retrigger", "enhancements", "editions"},
+	atlas = "fuseforce_jokers",
+	pos = { x = 2, y = 9 },
+    artist_credits = {'triangle_snack'},
+    config = {
+		extra = {
+			repetitions = 1,
+            bonus = 30,
+            mult = 4,
+            glass_xmult = 2,
+            glass_odds = 4,
+            stone = 50,
+            lucky_mult = 20,
+            lucky_odds = 5,
+            lucky_odds2 = 15,
+            foil = 50,
+            holo = 10,
+            polychrome = 1.5,
+    	    joker1 = "j_raised_fist",
+			joker2 = "j_mime"
+    	}
+	},
+    loc_vars = function(self, info_queue, card)
+    --local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.glass_odds, 'fuseforce_glass')
+    --local mult_numerator, mult_denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.lucky_odds, 'fuseforce_lucky_mult')
+    --local dollars_numerator, dollars_denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.lucky_odds2, 'fuseforce_lucky_money')
+    return {
+		vars = {
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
+		}
+	}
+    end,
+    calculate = function(self, card, context)	
+        if context.individual and context.cardarea == G.hand and not context.end_of_round and not context.blueprint and not context.retrigger_joker then
+            local ret = {}
+            if SMODS.has_enhancement(context.other_card, 'm_bonus') then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    ret.chips = card.ability.extra.bonus
+                end
+            end
+            if SMODS.has_enhancement(context.other_card, 'm_mult') then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    ret.mult = card.ability.extra.mult
+                end
+            end
+            if SMODS.has_enhancement(context.other_card, 'm_glass') then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    ret.xmult = card.ability.extra.glass_xmult
+                end
+            end
+            if SMODS.has_enhancement(context.other_card, 'm_stone') then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    ret.chips = card.ability.extra.stone
+                end
+            end
+            if SMODS.has_enhancement(context.other_card, 'm_lucky') then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    if SMODS.pseudorandom_probability(context.other_card, 'fuseforce_lucky_mult', 1, card.ability.extra.lucky_odds) then
+                        context.other_card.lucky_trigger = true
+                        ret.mult = card.ability.extra.lucky_mult
+                        for i = 1, #G.jokers.cards do
+                            if G.jokers.cards[i].config.center.key == 'j_lucky_cat' then
+                                G.jokers.cards[i].ability.x_mult = G.jokers.cards[i].ability.x_mult + G.jokers.cards[i].ability.extra
+                            end
+                        end
+                    end
+                    if SMODS.pseudorandom_probability(context.other_card, 'fuseforce_lucky_money', 1, card.ability.extra.lucky_odds2) then
+                        context.other_card.lucky_trigger = true
+                        ret.dollars = card.ability.extra.lucky_mult
+                        for i = 1, #G.jokers.cards do
+                            if G.jokers.cards[i].config.center.key == 'j_lucky_cat' then
+                                G.jokers.cards[i].ability.x_mult = G.jokers.cards[i].ability.x_mult + G.jokers.cards[i].ability.extra
+                            end
+                        end
+                    end
+                end
+            end
+            if context.other_card.edition and context.other_card.edition.key == "e_foil" then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                elseif ret and ret.chips then
+                    ret.chips = ret.chips + card.ability.extra.foil
+                else
+                    ret.chips = card.ability.extra.foil
+                end
+            end
+            if context.other_card.edition and context.other_card.edition.key == "e_holo" then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                elseif ret and ret.mult then
+                    ret.mult = ret.mult + card.ability.extra.holo
+                else
+                    ret.mult = card.ability.extra.holo
+                end
+            end
+            if context.other_card.edition and context.other_card.edition.key == "e_polychrome" then
+                if context.other_card.debuff then
+                    return {
+                        message = localize('k_debuffed'),
+                        colour = G.C.RED
+                    }
+                else
+                    ret.x_mult = card.ability.extra.polychrome
+                end
+            end
+            if ret then
+                return ret
+            end
+        end
+    	if context.repetition and context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1) then
+            return {
+                repetitions = card.ability.extra.repetitions
+            }
+        end
+        if context.destroy_card then
+            if context.cardarea == G.hand and SMODS.has_enhancement(context.destroy_card, 'm_glass') and not context.destroy_card.debuff and 
+            SMODS.pseudorandom_probability(context.destroy_card, 'fuseforce_glass', 1, card.ability.extra.glass_odds) then
+                context.destroy_card.glass_trigger = true -- SMODS addition
+                return {
+                    remove = true
+                }
+            end
+        end
+    end
+}
+
+FusionJokers.fusions:register_fusion {
+	jokers = {
+		{ name = "j_raised_fist" },
+		{ name = "j_mime" },
+	}, cost = 12, result_joker = "j_fuseforce_asl"
+}
+
+SMODS.Joker {
+	key = "high_noon",
+	name = "High Noon",
+	rarity = "fuse_fusion",
+	cost = 24,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = true,
+	eternal_compat = true,
+	perishable_compat = true,
+	attributes = {"retrigger", "mult", "hands"},
+	atlas = "fuseforce_jokers",
+	pos = { x = 7, y = 11 },
+    artist_credits = {'minus'},
+    config = {
+		extra = {			
+            mult = 1,
+            dollars = 5,
+            repetitions = 1,
+    	    joker1 = "j_bootstraps",
+			joker2 = "j_dusk"
+    	}
+	},
+    loc_vars = function(self, info_queue, card)
+    return {
+		vars = {
+            card.ability.extra.mult,
+            card.ability.extra.dollars,
+            card.ability.extra.mult * math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) / card.ability.extra.dollars),
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'}
+		}
+	}
+    end,
+    calculate = function(self, card, context)	
+        if context.individual and context.cardarea == G.play and (G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) >= 5 then
+            return {
+                mult = card.ability.extra.mult *
+                    math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) / card.ability.extra.dollars)
+            }
+        end
+        if context.repetition and context.cardarea == G.play then
+            local digitace = 0
+            local digit0 = 0
+            local digit10 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) /1000000000)
+            local digit9 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000)) /100000000)
+            local digit8 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000)) /10000000)
+            local digit7 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000)) /1000000)
+            local digit6 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000)) /100000)
+            local digit5 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000) - (digit6 * 100000)) /10000)
+            local digit4 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000) - (digit6 * 100000) - (digit5 * 10000)) /1000)
+            local digit3 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000) - (digit6 * 100000) - (digit5 * 10000) - (digit4 * 1000)) /100)
+            local digit2 = math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000) - (digit6 * 100000) - (digit5 * 10000) - (digit4 * 1000) - (digit3 * 100)) /10)
+            local digit1 = math.floor((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0) - (digit10 * 1000000000) - (digit9 * 100000000) - (digit8 * 10000000) - (digit7 * 1000000) - (digit6 * 100000) - (digit5 * 10000) - (digit4 * 1000) - (digit3 * 100) - (digit2 * 10))
+            -- this turns 1s into aces
+            if digit1 == 1 or digit2 == 1 or digit3 == 1 or digit4 == 1 or digit5 == 1 or digit6 == 1 or digit7 == 1 or digit8 == 1 or digit9 == 1 or digit10 == 1 then
+                digitace = 14
+            end
+            --this should make 10s work when you have a 0 in your visible digits
+            if (digit10 > 0 and (digit9 == 0 or digit8 == 0 or digit7 == 0 or digit6 == 0 or digit5 == 0 or digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit9 > 0 and (digit8 == 0 or digit7 == 0 or digit6 == 0 or digit5 == 0 or digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit8 > 0 and (digit7 == 0 or digit6 == 0 or digit5 == 0 or digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit7 > 0 and (digit6 == 0 or digit5 == 0 or digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit6 > 0 and (digit5 == 0 or digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit5 > 0 and (digit4 == 0 or digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit4 > 0 and (digit3 == 0 or digit2 == 0 or digit1 == 0))
+            or (digit3 > 0 and (digit2 == 0 or digit1 == 0))
+            or (digit2 > 0 and digit1 == 0) then
+                digit0 = 10
+            end
+            if G.GAME.current_round.hands_left == 0 and
+            (context.other_card:get_id() == digit1 or
+            context.other_card:get_id() == digit2 or
+            context.other_card:get_id() == digit3 or
+            context.other_card:get_id() == digit4 or
+            context.other_card:get_id() == digit5 or
+            context.other_card:get_id() == digit6 or
+            context.other_card:get_id() == digit7 or
+            context.other_card:get_id() == digit8 or
+            context.other_card:get_id() == digit9 or
+            context.other_card:get_id() == digit10 or
+            context.other_card:get_id() == digit0 or
+            context.other_card:get_id() == digitace) then
+                return {
+                    repetitions = card.ability.extra.repetitions * 2
+                }
+            elseif G.GAME.current_round.hands_left == 0 then
+                return {
+                    repetitions = card.ability.extra.repetitions
+                }
+            elseif context.other_card:get_id() == digit1 or
+            context.other_card:get_id() == digit2 or
+            context.other_card:get_id() == digit3 or
+            context.other_card:get_id() == digit4 or
+            context.other_card:get_id() == digit5 or
+            context.other_card:get_id() == digit6 or
+            context.other_card:get_id() == digit7 or
+            context.other_card:get_id() == digit8 or
+            context.other_card:get_id() == digit9 or
+            context.other_card:get_id() == digit10 or
+            context.other_card:get_id() == digit0 or
+            context.other_card:get_id() == digitace then
+                return {
+                    repetitions = card.ability.extra.repetitions
+                }
+            end
+        end
+    end
+}
+
+FusionJokers.fusions:register_fusion {
+	jokers = {
+		{ name = "j_bootstraps" },
+		{ name = "j_dusk" },
+	}, cost = 12, result_joker = "j_fuseforce_high_noon"
 }
 
 
@@ -8157,6 +8776,125 @@ FusionJokers.fusions:register_fusion {
 		{ name = "j_ticket" },
 		{ name = "j_golden" },
 	}, cost = 10, result_joker = "j_fuseforce_midas_joker"
+}
+
+SMODS.Joker {
+	key = "space_station",
+	name = "Space Station",
+	rarity = "fuse_fusion",
+	cost = 32,
+	unlocked = true,
+	discovered = false,
+	blueprint_compat = false,
+	eternal_compat = true,
+	perishable_compat = true,
+	attributes = {"economy", "planet", "booster", "consumable", "boss_blind", "generation", "tag", "shop", "space"},
+	atlas = "fuseforce_jokers",
+	pos = { x = 8, y = 7 },
+    artist_credits = {'minus'},
+    config = {
+		extra = {
+			dollars = 1,
+			joker1 = "j_rocket",
+			joker2 = "j_satellite",
+			joker3 = "j_astronomer"
+    	}
+	},
+    loc_vars = function(self, info_queue, card)
+        local planets_used = 0
+        for _, consumable_data in pairs(G.GAME.consumeable_usage) do
+            if consumable_data.set == 'Planet' then
+                planets_used =
+                    planets_used + 1
+            end
+        end
+	return {
+		vars = {
+			card.ability.extra.dollars,
+            planets_used * card.ability.extra.dollars,
+    		localize{type = 'name_text', key = card.ability.extra.joker1, set = 'Joker'},
+    		localize{type = 'name_text', key = card.ability.extra.joker2, set = 'Joker'},
+    		localize{type = 'name_text', key = card.ability.extra.joker3, set = 'Joker'}
+		}
+	}
+    end,
+    add_to_deck = function(self, card, from_debuff)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                for _, other_card in pairs(G.I.CARD) do
+                    if other_card.set_cost then other_card:set_cost() end
+                end
+                SMODS.change_booster_limit(1)
+                SMODS.change_voucher_limit(1)
+                change_shop_size(1)
+                return true
+            end
+        }))
+    end,
+    remove_from_deck = function(self, card, from_debuff)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                for _, other_card in pairs(G.I.CARD) do
+                    if other_card.set_cost then other_card:set_cost() end
+                end
+                SMODS.change_booster_limit(-1)
+                SMODS.change_voucher_limit(-1)
+                change_shop_size(-1)
+                return true
+            end
+        }))
+    end,
+    calc_dollar_bonus = function(self, card)
+        local planets_used = 0
+        for _, consumable_data in pairs(G.GAME.consumeable_usage) do
+            if consumable_data.set == 'Planet' then planets_used = planets_used + 1 end
+        end
+        return planets_used > 0 and planets_used * card.ability.extra.dollars or nil
+    end,
+	calculate = function(self, card, context)
+        if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss then
+            G.E_MANAGER:add_event(Event({
+                func = (function()
+                    add_tag({ key = 'tag_meteor' })
+                    play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
+                    play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
+                    return true
+                end)
+            }))
+            return nil, true -- This is for Joker retrigger purposes
+        end
+        if context.using_consumeable and not context.blueprint and not context.retrigger_joker and context.consumeable.ability.set == 'Planet' then
+            G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars
+            return {
+                dollars = card.ability.extra.dollars,
+                func = function() -- This is for timing purposes, it runs after the dollar manipulation
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            G.GAME.dollar_buffer = 0
+                            return true
+                        end
+                    }))
+                end
+            }
+        end
+    end
+}
+
+local card_set_cost_value_ref = Card.set_cost_value
+function Card:set_cost_value(...) -- SMODS addition
+    local ret = card_set_cost_value_ref(self, ...)
+    if next(SMODS.find_card("j_fuseforce_space_station")) then
+        if (self.ability.set == 'Planet' or (self.ability.set == 'Booster' and self.config.center.kind == 'Celestial')) then self.cost = 0 end
+    end
+    return ret
+end
+
+FusionJokers.fusions:register_fusion {
+	jokers = {
+		{ name = "j_rocket" },
+		{ name = "j_satellite" },
+		{ name = "j_astronomer" },
+	}, cost = 12, result_joker = "j_fuseforce_space_station"
 }
 
 --Legendary Fusions

@@ -3,70 +3,69 @@
 
 Requires Fusion Jokers mod (https://github.com/wingedcatgirl/Fusion-Jokers)
 
-Currently contains 86+ fusions using Vanilla Jokers! That's a fusion for every single vanilla (non-legendary) Joker!
+Currently contains 94+ fusions using Vanilla Jokers! That's a fusion for every single vanilla (non-legendary) Joker!
 
 Cross-Mod content:
 - Ortalab has 10+ fusions! (Also artist credit display for the individual cards)
 - Extra Credit has 7+ fusions! (The Fusion Force version of Alloy is disabled while this mod is active)
-- CardSleeves (One Sleeve version of the deck)
-- Partner with 24+ new choices, and compatibility with base ones
-- Tsunami (One gold fusion. Mostly excludes this mod because Splash having so many fusions causes the shop and collection wiggle to go nuts. Shadow spectral also ignores Splash or else it would generate that a LOT. Also Tsunami has a dedicated spectral for Splash already.)
+- CardSleeves (Sleeve versions of the decks)
+- Partner Force (That mod is built with partners that can become fused partners when used with this mod)
+- Tsunami? (Sadly most of the code excludes Tsunami because Splash having so many fusions causes the shop and collection wiggle to go nuts. The Shadow spectral also ignores Splash or else it would generate that a LOT. But this was to avoid causing incompatibility, so the two mods can still be played together!)
 
 ## changelog
 
-V1.3.2c
+V1.3.3
 
 ### Bugfixes:
-Easter Egg now applies Tarot bonus to Hermit and Temperence in booster packs.
+Cave Painting no longer crashes on newer versions of Smods.
 
-Rewards Card no longer conflicts with other debt jokers, but still has a delayed update requiring hover over.
+Midas Touch now updates hand size after discarding too. Before it only checked on blind start, when a hand is played, or a Devil tarot is used.
 
-Soothsayer was spawning too many planets at end of round, now fixed.
+Bargaining Chips would not increase joker slots right if multiple copies triggered at once.
 
-Paranormal Joker's upgrade text will no longer appear multiple times when blueprinted.
+Fusion Vouchers were only updating stickers when gaining a new joker or fusing. This was fine until it became an issue again as to which of two cards was selected for fusing. So now also runs a check after each hand.
 
-Cactus Juice no longer spawns extra cards if you have Two-Heads.
+Skipper no longer shows money gain twice on skipping.
 
-Shadow can no longer be used on jokers that are already negative when using it's Minus Deck effect.
+Scratch should stop giving negatives when above $8.
 
-Suitable partner no longer crashes when used unboosted.
-
-(b) No longer requires Amulet/Talisman.
-
-(c) Fixed backwards values on Melancholy Joker
+Geode Joker now updates Chips amount on hover over.
 
 
 ### Balance:
-All fusions are now $2 more expensive to match closer to the original mod's prices, and for general balance.
+Minotaur fusion buffed to start with 4x chips instead of 2x. Now there's actually an instant improvement from regular Bull.
 
-Skipper gives half as much XMult from sell value. Fused jokers have such high sell costs that it was making Skipper too strong.
+Torus fusion Xmult nerfed from X1.5 back to X1 as the change to include "all planets used this run", is already a big enough increase in most cases.
 
-Energy Drink now takes on the chips from Icecream to make it a fusion worth getting even if you aren't using a straight build.
+Bargaining Chips nerfed to no longer get stronger with stake completion. 6 blinds seems like the right amount afterall.
 
-Kintsugi now scores XMult in two separate amounts as a small buff.
+Cut & Pasted Joker's Mult gain removed, instead it gets +1 starting Xmult to it's Stencil ability. Also readded the bug that made it trigger once even on five card hands.
 
-Paranormal Joker gives half as much XMult for used Spectrals.
+Alloy Joker buffed to still use the effects of Steel Joker and Golden Ticket. Given that its Alloy effect was relegated to a non-fusion card in the Extra-Credit mod, I finally give in that it is perhaps too weak for it to only have that as a fusion.
 
-Art Heist (Ortalab) nerfed to now have a scaling required amount of consumables as it was getting out of hand.
+Greener Joker heavily nerfed from +5 to +1. It is already pretty easy to get +4 mult each hand with this fusion.
 
-Lich (Ortalab) remade to help with a bug. Didn't even help. Oops. New effect is regular Grave Digger that is worth selling in a boss blind.
+Power Pop's extra tags effected by Blueprint now.
+
+Aristocrats ability totally remade to feel more like Baron to ensure that it's still good when paired with mime.
+
+Horizontal Joker's Xmult nerfed to X0.5 instead of X1 per joker, but now it correctly starts at X1 so that one-card hands can still get some benefit.
 
 
 ### Other:
-Gold fusions are no longer on by default.
+Fusion Partners no longer included. Instead get the Partners Force mod which adds more partners, several of which have Fusion Force compatibility.
 
-Extortion renamed to Price Gouging and given new art.
+Hitchhiker now has art thanks to Inkyst.
 
-Onwards partner now displays +Chips the same way Flag Bearer displays +mult, by adding the discards into the amount.
+Four Inch Gap art and hover-over effect changed to use a redrawn squished image.
 
-Stew and Dumplings renamed to Perpetual Stew.
 
 ### Added Content:
-- Fusions: Banana Bunch, Peak Performance, Hitchhiker, Gold Miner, Theatre, You Don't Know Joker, Horizontal Joker
+- Fusions: VJoker, After-School Club, Devil's Contract, Sign Language, High Noon
 
-- Extra Credit Fusions: Art Heist, Electrum Joker, Blast Furnace, Orange Card, String Theory, Flag Carrier, Blue Planet
+- Triple Fusions: Space Station
 
-- Partners: Hexxed, Cull, Squeeze
+- Other: Poxy Deck, Poxy Sleeve
 
 ### Remaining Bugs:
-The fusion vouchers do not correct the joker sell value when rental is removed, and they dont update sticker status instantly. Divine Partner can on rare occasion refund $1 on rerolls after buying a free planet. Onward Partner cannot display a message to show it lost Chips, any attempt to make it do so gives nonsense "card = nil" crashes. Rewards Card can be slightly abused by buying things before it updates its values. Bargaining Chips doesn't show confirmation message of the blind being counted. Card Collection says "+1 Joker" even when it gives +2. Having 3 cards that can all fuse with each to make 3 different fusions bugs out the fusion selection and prevents any from being fused.
+The fusion vouchers do not correct the joker sell value when rental is removed, and they dont update sticker status instantly. Rewards Card can be slightly abused by buying things before it updates its values. Card Collection says "+1 Joker" even when it gives +2. Having 3 cards that can all fuse with each to make 3 different fusions bugs out the fusion selection and prevents any from being fused.
